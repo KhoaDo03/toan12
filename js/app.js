@@ -21,7 +21,7 @@ const RONG = () => ({ lam: {}, sai: {}, thi: [], cuoi: 0 });
 const doiKho = k => { KHO = k; for (const x in L) delete L[x]; Object.assign(L, doc(KHO, RONG())); };
 const khach = () => doc('toan12', RONG()).thi.filter(x => x.tl).length, gopKhach = () => { const g = doc('toan12', RONG()), c = new Set(L.thi.map(x => x.t)); g.thi.forEach(x => { if (x.tl && !c.has(x.t)) L.thi.push({ ...x, u: 0 }); }); L.thi.sort((a, b) => b.t - a.t); for (const k in g.sai) L.sai[k] ??= g.sai[k]; for (const k in g.lam) { const x = L.lam[k] = L.lam[k] || [0, 0]; x[0] += g.lam[k][0]; x[1] += g.lam[k][1]; } luu(); try { localStorage.removeItem('toan12'); } catch { } };
 const xoaKho = () => { try { localStorage.removeItem(KHO); } catch { } };
-const ghi = (q, ok, thi) => { if (!thi) TK.luyen(q.id, ok); const x = L.lam[q.id] = L.lam[q.id] || [0, 0]; x[1]++; if (ok) x[0]++; const k = q.id + ':' + q.seed; if (!ok) L.sai[k] = { t: Date.now(), n: 0 }; else if (L.sai[k] && ++L.sai[k].n >= 1) delete L.sai[k]; luu(); };
+const ghi = (q, ok, thi) => { if (!thi) TK.luyen(q.id, ok); const x = L.lam[q.id] = L.lam[q.id] || [0, 0]; x[1]++; if (ok) x[0]++; (L.gan ||= {})[q.id] = Date.now(); const k = q.id + ':' + q.seed; if (!ok) L.sai[k] = { t: Date.now(), n: 0 }; else if (L.sai[k] && ++L.sai[k].n >= 1) delete L.sai[k]; luu(); };
 const tiLe = ids => ids.reduce((s, id) => { const x = L.lam[id]; return x ? [s[0] + x[0], s[1] + x[1]] : s; }, [0, 0]);
 
 // ---- Câu hỏi. tl: câu trả lời; xong: đã chấm
@@ -30,7 +30,7 @@ const demY = (q, tl) => q.y.filter((y, i) => tl && tl[i] === y[1]).length;
 const dungHet = (q, tl) => q.loai === 'mc' ? tl === q.dung : q.loai === 'tf' ? demY(q, tl) === 4 : Math.abs(docSo(tl) - q.a) < 1e-6;
 const daTL = (q, tl) => q.loai === 'mc' ? tl != null : q.loai === 'tf' ? !!tl && tl.filter(x => x != null).length === 4 : !!String(tl ?? '').trim();
 const cauHTML = (q, i, tl, xong, luyen) => {
-  let h = `<article class="cau muc${q.muc}${xong && dungHet(q, tl) ? ' cau-dung' : ''}" id="cau-${i}" data-i="${i}"><div class="dd"><b>Câu ${i + 1}</b><span class="mucdo">${MUC[q.muc]}</span><span>${esc(q.d)}</span></div><div>${tx(q.q)}</div>`; const kh = xong ? ' disabled' : '';
+  let h = `<article class="cau muc${q.muc}${xong && dungHet(q, tl) ? ' cau-dung' : ''}" id="cau-${i}" data-i="${i}"><div class="dd"><b>Câu ${i + 1}</b><span class="mucdo">${MUC[q.muc]}</span>${q.ly ? `<span class="ly">${q.ly}</span>` : ''}<span>${esc(q.d)}</span></div><div>${tx(q.q)}</div>`; const kh = xong ? ' disabled' : '';
   if (q.loai === 'mc') h += `<div class="pa">${q.pa.map((o, j) => `<button data-v="${j}" aria-pressed="${tl === j}"${kh} class="${xong ? j === q.dung ? 'dung' : tl === j ? 'sai' : '' : ''}"><b>${'ABCD'[j]}</b><span>${dong(o)}</span></button>`).join('')}</div>`;
   else if (q.loai === 'tf') h += q.y.map((y, j) => `<div class="y"><p>${'abcd'[j]}) ${dong(y[0])}</p><div class="hang" role="group" aria-label="Ý ${'abcd'[j]}">${[true, false].map(v => `<button data-y="${j}" data-v="${v}" aria-pressed="${!!tl && tl[j] === v}"${kh} class="${xong ? v === y[1] ? 'dung' : tl && tl[j] === v ? 'sai' : '' : ''}">${v ? 'Đúng' : 'Sai'}</button>`).join('')}</div></div>`).join('');
   else h += `<p class="hang"><label for="tl-${i}">Đáp số</label><input id="tl-${i}" autocomplete="off" size="12" value="${esc(tl ?? '')}"${kh} placeholder="ví dụ −1,5"></p>`;
@@ -64,7 +64,7 @@ const trangDau = () => {
   const b0 = L.cuoi || 1, nV = Object.keys(MUCLUC).length, tong = tiLe(CAU.map(c => c.id));
   app.innerHTML = `<section class="mo">${CANH}<div class="mo-chu"><h1>Toán 12, học từng bước là lên đỉnh</h1><p>19 bài có lý thuyết, ví dụ giải từng bước và video. ${CAU.length} dạng bài tự đổi số, làm lúc nào cũng có đề mới.</p><a class="nut vang" href="#/bai/${b0}">${L.cuoi ? 'Học tiếp' : 'Bắt đầu'} bài ${b0} ${IC('mui')}</a></div></section>
   <section class="khoi dau-trang"><div class="nhanh"><a class="k1" href="#/thi">${IC('thi')}<b>Thi thử</b><span>50 đề mỗi loại, tự chấm</span></a><a class="k3" href="#/phong">${IC('dau')}<b>Thi đấu</b><span>So điểm với bạn bè</span></a><a class="k4" href="#/tu-tao">${IC('chinh')}<b>Tự tạo đề</b><span>Chọn bài, số câu, giờ</span></a><a class="k6" href="#/cua-em">${IC('dich')}<b>${tong[1] ? `Đúng ${tong[0]}/${tong[1]} câu` : 'Kết quả của em'}</b><span>${tong[1] ? 'Xem dạng hay sai' : 'Sổ câu sai, lịch sử'}</span></a></div>
-  <div class="o-tim">${IC('tim')}<input id="tim" type="search" aria-label="Tìm bài hoặc dạng bài" placeholder="Tìm bài, dạng bài: tiệm cận, mặt cầu, phanh xe"></div><div id="ds"></div></section>`;
+  ${theOn()}<div class="o-tim">${IC('tim')}<input id="tim" type="search" aria-label="Tìm bài hoặc dạng bài" placeholder="Tìm bài, dạng bài: tiệm cận, mặt cầu, phanh xe"></div><div id="ds"></div></section>`;
   const khong = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd');
   const liet = () => {
     const k = khong($('#tim').value.trim()); if (k) {
@@ -93,7 +93,8 @@ const trangBai = (b, tab = 'ly-thuyet') => {
   if (tab === 'bai-tap') { const chon = $('.muc-chon'), dau = m => dsLuyen($('#bt'), () => (m ? [m, m, m] : [1, 1, 2, 2, 3, 3]).flatMap(k => CAU.filter(c => c.b === b && c.muc === k).map(c => c.id))); chon.onclick = e => { const x = e.target.closest('button'); if (!x) return; chon.querySelectorAll('button').forEach(y => y.setAttribute('aria-pressed', y === x)); dau(+x.dataset.m); }; dau(0); }
 };
 // Luyện tập: mặc định hiện từng câu, có bảng số câu tô màu theo kết quả
-const dsLuyen = (hop, layId) => {
+// co (tùy chọn): { dau: các câu có sẵn, doi(ds): gọi mỗi khi thay đổi, xong(ds): bấm nút cuối khi đã làm hết }
+const dsLuyen = (hop, layId, co) => {
   const ds = []; let nay = 0;
   hop.innerHTML = `<div class="bang-cau"><div class="bc-tren"><b class="bc-diem" aria-live="polite"></b><button class="bc-kieu" type="button"></button></div><div class="bc-o" role="group" aria-label="Chọn câu"></div></div><div class="bc-ds"></div><div class="bc-duoi"><button class="nut" data-truoc>Câu trước</button><button class="nut chinh" data-tiep></button></div>`;
   const q = s => hop.querySelector(s), O = q('.bc-ds'), tung = () => L.kieu !== 'het';
@@ -104,13 +105,13 @@ const dsLuyen = (hop, layId) => {
     q('.bc-kieu').textContent = t ? 'Hiện tất cả' : 'Hiện từng câu'; O.classList.toggle('tung', t);
     O.querySelectorAll('.cau').forEach((e, i) => e.classList.toggle('hien', i === nay));
     if (t) { const o = q('.bc-o'), x = o.children[nay]; o.scrollLeft = x.offsetLeft - o.offsetLeft - o.clientWidth / 2 + 22; }
-    q('[data-truoc]').hidden = !t || !nay; q('[data-tiep]').innerHTML = t && nay < ds.length - 1 ? `Câu tiếp ${IC('mui')}` : 'Thêm câu mới';
+    q('[data-truoc]').hidden = !t || !nay; q('[data-tiep]').innerHTML = t && nay < ds.length - 1 ? `Câu tiếp ${IC('mui')}` : !co ? 'Thêm câu mới' : ds.every(c => c.xong) ? 'Xem kết quả' : 'Đến câu chưa làm'; co?.doi(ds);
   };
   const them = () => { layId().forEach(id => { ds.push({ q: sinh(id, seedMoi()), tl: null, xong: false }); O.insertAdjacentHTML('beforeend', cauHTML(ds.at(-1).q, ds.length - 1, null, false, true)); }); };
   const den = i => { nay = i; cap(); (tung() ? hop : O.querySelector(`#cau-${i}`)).scrollIntoView({ block: 'start' }); };
-  them(); ganCau(O, ds, true, cap); cap();
+  if (co) co.dau.forEach((c, i) => { ds.push(c); O.insertAdjacentHTML('beforeend', cauHTML(c.q, i, c.tl, c.xong, true)); }); else them(); if (co) nay = Math.max(0, ds.findIndex(c => !c.xong)); ganCau(O, ds, true, cap); cap();
   q('.bang-cau').onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.o) return den(+b.dataset.o); L.kieu = tung() ? 'het' : 'tung'; luu(); cap(); };
-  q('.bc-duoi').onclick = e => { const b = e.target.closest('button'); if (!b) return; if ('truoc' in b.dataset) return den(nay - 1); if (tung() && nay < ds.length - 1) return den(nay + 1); const n = ds.length; them(); den(n); };
+  q('.bc-duoi').onclick = e => { const b = e.target.closest('button'); if (!b) return; if ('truoc' in b.dataset) return den(nay - 1); if (tung() && nay < ds.length - 1) return den(nay + 1); if (co) { const i = ds.findIndex(c => !c.xong); return i < 0 ? co.xong(ds) : den(i); } const n = ds.length; them(); den(n); };
 };
 const trangLuyen = id => {
   const c = timCau(id); if (!c) return trangDau(); document.title = c.d; const [d, n] = tiLe([id]);
@@ -219,9 +220,30 @@ const tuyChon = (hop, bao, dau) => {
 const trangTuTao = () => { document.title = 'Tự tạo đề'; let k = null; app.innerHTML = `<div class="khoi"><div class="hep"><p class="duong-dan"><a href="#/thi">Thi thử</a></p><h1>Tự tạo đề</h1><div id="tuy" class="phan hopt"></div><p class="hang"><button class="nut chinh" id="lam">Làm đề này</button><a class="nut" href="#/phong">Đấu với bạn bằng đề tự chọn</a></p></div></div>`; tuyChon($('#tuy'), x => { k = x; $('#lam').disabled = !x; }); $('#lam').onclick = () => { if (k) location.hash = `#/thi/${k}/${seedMoi()}`; }; };
 
 // ---- Của em
+// ---- Hôm nay ôn gì: 10 câu chọn theo kết quả của từng em, giữ nguyên trong ngày
+const onNay = () => L.on?.ngay === ngayKey(Date.now()) ? L.on : null, chuoiNgay = () => { const S = new Set(L.ngayOn || []); let t = Date.now(), n = 0; if (!S.has(ngayKey(t))) t -= 864e5; while (S.has(ngayKey(t))) { n++; t -= 864e5; } return n; };
+const chonOn = () => {
+  const kq = [], co = new Set(); let tf = 0; const them = (id, s, ly) => { const c = timCau(id); if (!c || co.has(id) || kq.length >= 10 || (c.loai === 'tf' && ++tf > 2)) return false; co.add(id); kq.push([id, s || seedMoi(), ly]); return true; }, lay = (ds, n, ly) => { for (const [id, s] of ds) { if (!n) break; if (them(id, s, ly)) n--; } };
+  const lam = Object.entries(L.lam).filter(([id]) => timCau(id)), gan = L.gan || {}, cu = Date.now() - 2 * 864e5;
+  lay(Object.entries(L.sai).sort((a, b) => a[1].t - b[1].t).map(([k]) => k.split(':')).map(([a, b]) => [a, +b]), 3, 'Câu từng sai');
+  lay(lam.filter(([, [d, n]]) => d / n < .7).sort((a, b) => a[1][0] / a[1][1] - b[1][0] / b[1][1] || b[1][1] - a[1][1]), 3, 'Dạng hay sai');
+  lay(lam.filter(([id]) => (gan[id] || 0) < cu).sort((a, b) => (gan[a[0]] || 0) - (gan[b[0]] || 0)).map(([id]) => [id]), 2, 'Lâu chưa làm');
+  const b0 = L.cuoi || 1, moi = [...BA.filter(b => b >= b0), ...BA.filter(b => b < b0)].flatMap(b => CAU.filter(c => c.b === b && !L.lam[c.id]).sort((x, y) => x.muc - y.muc)).map(c => [c.id]);
+  lay(moi, 10, 'Dạng mới'); lay(lam.sort((a, b) => (gan[a[0]] || 0) - (gan[b[0]] || 0)).map(([id]) => [id]), 10, 'Ôn lại');
+  return kq.sort((a, b) => timCau(a[0]).muc - timCau(b[0]).muc);
+};
+const theOn = () => { const o = onNay(), n = o ? o.ds.filter(x => x[4]).length : 0, het = o && n === o.ds.length, c = chuoiNgay(); return `<a class="on-the" href="#/hom-nay">${IC('lich')}<span><b>Hôm nay ôn gì</b>${het ? `Xong bài hôm nay rồi${c > 1 ? `, ${c} ngày liền` : ''}. Mai quay lại nhé.` : n ? `Đã làm ${n}/${o.ds.length} câu, làm nốt nhé.` : '10 câu chọn riêng cho em: câu từng sai, dạng hay sai và dạng mới.'}</span><i>${het ? 'Xem lại' : n ? 'Làm tiếp' : 'Bắt đầu ôn'}</i></a>`; };
+const trangOn = () => {
+  document.title = 'Hôm nay ôn gì'; let o = onNay(); if (!o) { o = L.on = { ngay: ngayKey(Date.now()), ds: chonOn() }; luu(); }
+  const dem = {}; o.ds.forEach(x => dem[x[2]] = (dem[x[2]] || 0) + 1); const tuan = () => { const S = new Set(L.ngayOn || []); return day(0, 6).map(i => { const t = Date.now() - (6 - i) * 864e5; return `<span class="${S.has(ngayKey(t)) ? 'co' : ''}">${i === 6 ? 'Nay' : ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'][new Date(t).getDay()]}</span>`; }).join(''); };
+  app.innerHTML = `<div class="khoi m-bai-tap"><div class="hep"><div class="dau-muc k5 on"><div><h1>Hôm nay ôn gì</h1><p>${o.ds.length} câu: ${Object.entries(dem).map(([k, n]) => `${n} ${k.toLowerCase()}`).join(', ')}.</p></div><div class="tuan" role="img" aria-label="Các ngày đã ôn trong 7 ngày qua">${tuan()}</div></div><div id="on-kq"></div><div id="bt"></div></div></div>`;
+  const kq = (ds, cuon) => { const d = ds.filter(c => dungHet(c.q, c.tl)).length, sai = [...new Map(ds.filter(c => !dungHet(c.q, c.tl)).map(c => [c.q.id, c.q])).values()], n = chuoiNgay(); $('#on-kq').innerHTML = `<section class="on-xong"><h2>Xong bài hôm nay: đúng ${d}/${ds.length} câu</h2><p>${n > 1 ? `Em đã ôn ${n} ngày liền. ` : ''}${sai.length ? 'Luyện thêm các dạng vừa sai, hoặc nghỉ, mai web sẽ hỏi lại.' : 'Đúng hết! Mai sẽ có bộ câu mới.'}</p>${sai.length ? `<ul class="ds">${sai.map(q => `<li><a href="#/luyen/${q.id}"><span class="n">${q.b}</span><span>${esc(q.d)}</span><small>Luyện</small></a></li>`).join('')}</ul>` : ''}</section>`; $('.tuan').innerHTML = tuan(); if (cuon) scrollTo({ top: 0 }); };
+  const dau = o.ds.map(([id, s, ly, tl, x]) => { const q = sinh(id, s); q.ly = ly; return { q, ly, tl: x ? tl : null, xong: !!x }; }); let xong = dau.every(c => c.xong); if (xong) kq(dau);
+  dsLuyen($('#bt'), null, { dau, doi: ds => { if (L.on !== o) return; o.ds = ds.map((c, i) => [c.q.id, c.q.seed, o.ds[i][2], c.xong ? c.tl : null, c.xong ? 1 : 0]); if (!xong && ds.every(c => c.xong)) { xong = true; const S = L.ngayOn ||= []; if (!S.includes(o.ngay)) S.push(o.ngay); L.ngayOn = S.slice(-60); kq(ds); } luu(); }, xong: ds => kq(ds, true) });
+};
 const trangEm = () => {
   document.title = 'Của em'; const sai = Object.entries(L.sai).sort((a, b) => b[1].t - a[1].t).map(([k]) => k.split(':')).filter(([id]) => timCau(id)), yeu = Object.entries(L.lam).filter(([id, [d, n]]) => timCau(id) && n >= 2 && d / n < .7).sort((a, b) => a[1][0] / a[1][1] - b[1][0] / b[1][1]).slice(0, 8);
-  app.innerHTML = `<div class="khoi"><div class="hep"><h1>Kết quả của em</h1>${!Object.keys(L.lam).length ? '<div class="trong"><p>Chưa có kết quả nào. Làm vài bài tập, trang này sẽ chỉ ra dạng em hay sai và giữ lại các câu sai để làm lại.</p><a class="nut chinh" href="#/bai/1/bai-tap">Làm bài tập bài 1</a></div>' : ''}
+  app.innerHTML = `<div class="khoi"><div class="hep"><h1>Kết quả của em</h1>${!Object.keys(L.lam).length ? '<div class="trong"><p>Chưa có kết quả nào. Làm vài bài tập, trang này sẽ chỉ ra dạng em hay sai và giữ lại các câu sai để làm lại.</p><a class="nut chinh" href="#/hom-nay">Làm 10 câu hôm nay</a></div>' : ''}
   ${yeu.length ? `<section class="phan"><h2>Dạng hay sai</h2>${yeu.map(([id, [d, n]]) => thanh(esc(timCau(id).d), d, n, `#/luyen/${id}`)).join('')}</section>` : ''}${L.thi.length ? `<section class="phan hopt"><h2>Trận gần đây</h2>${dsTran(L.thi.slice(0, 5), x => `#/xem/${x.t}`)}<a class="nut" href="#/lich-su">Xem tất cả các trận</a></section>` : ''}
   ${sai.length ? `<section><h2>Sổ câu sai (${sai.length})</h2><p>Làm đúng lại thì câu tự rời khỏi sổ.</p><div id="bt"></div>${sai.length > 15 ? '<p>Đang hiện 15 câu gần nhất.</p>' : ''}</section>` : ''}${Object.keys(L.lam).length ? '<p style="margin-top:34px"><button class="nut" id="xoa">Xóa kết quả trên máy này</button></p>' : ''}</div></div>`;
   if (sai.length) { const l = sai.slice(0, 15).map(([id, s]) => ({ q: sinh(id, +s), tl: null, xong: false })); $('#bt').innerHTML = l.map((c, i) => cauHTML(c.q, i, null, false, true)).join(''); ganCau($('#bt'), l, true); }
@@ -243,7 +265,7 @@ const trangCT = () => {
 // ---- Chuyển trang
 const di = () => {
   if (!location.hash.startsWith('#/') && location.hash) return; clearInterval(hen); app.onclick = null; const [, a, b, c, d4] = location.hash.split('/'); if (a !== 'phong') PHONG.roi(); document.title = 'Toán 12';
-  ({ bai: () => trangBai(+b, c), luyen: () => trangLuyen(b), thi: () => b ? lamThi(b, c, null, docThach(d4)) : trangThi(), phong: () => PHONG.trang(b), 'tu-tao': trangTuTao, 'lich-su': trangLS, xem: () => xemLai(L.thi.find(x => x.t === +b), '#/lich-su'), 'tai-khoan': TK.trangTK, 'quan-tri': () => TK.trangQT(b, c), 'cua-em': trangEm, 'cong-thuc': trangCT }[a] || trangDau)();
+  ({ bai: () => trangBai(+b, c), luyen: () => trangLuyen(b), thi: () => b ? lamThi(b, c, null, docThach(d4)) : trangThi(), phong: () => PHONG.trang(b), 'tu-tao': trangTuTao, 'lich-su': trangLS, xem: () => xemLai(L.thi.find(x => x.t === +b), '#/lich-su'), 'tai-khoan': TK.trangTK, 'quan-tri': () => TK.trangQT(b, c), 'cua-em': trangEm, 'cong-thuc': trangCT, 'hom-nay': trangOn }[a] || trangDau)();
   const n = a === 'tu-tao' ? 'thi' : ['lich-su', 'xem', 'tai-khoan', 'quan-tri'].includes(a) ? 'cua-em' : ['thi', 'phong', 'cua-em', 'cong-thuc'].includes(a) ? a : 'hoc'; document.querySelectorAll('.dau nav a').forEach(x => x.dataset.n === n ? x.setAttribute('aria-current', 'page') : x.removeAttribute('aria-current')); scrollTo({ top: 0, behavior: 'instant' });
   $('.tab [aria-current]')?.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'instant' });
 };
