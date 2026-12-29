@@ -8,7 +8,7 @@ const GIAO = (() => {
   const bam = s => { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return (h >>> 0) % 1e6; };
   let ds = [], cua = null, loi = false;                                   // các bài đã giao, tải cho uid nào
   const hopLop = (g, lop) => !g.lop || chuan(g.lop) === chuan(lop), tu = (g, u) => Math.max(g.tao - 3e5, so(g.lai?.[u]));
-  const deCua = (g, u) => g.lai?.[u] ? 1e6 + bam(g.id + u + g.lai[u]) : g.rieng ? 1e6 + bam(g.id + u) : g.s;
+  const NEN = g => g.tao > 1798543800000 ? 2e6 : 1e6, deCua = (g, u) => g.lai?.[u] ? NEN(g) + bam(g.id + u + g.lai[u]) : g.rieng ? NEN(g) + bam(g.id + u) : g.s; // bài giao trước 18:30 29/12/2026 giữ kho câu cũ
   const DA = () => H().L.nopGiao ||= {}, daNop = g => { const x = DA()[g.id]; return x && x.t >= tu(g, TK.U.uid) ? x : null; }, hopLe = g => { try { return !!DE[g.k] && so(g.han) > 0; } catch { return false; } };
   const bai = () => TK.U && cua === TK.U.uid ? ds.filter(g => hopLe(g) && hopLop(g, TK.ho?.lop)) : [], chua = () => bai().filter(g => !daNop(g)).sort((a, b) => a.han - b.han);
   const gon = x => ({ d: so(x.d), t: so(x.t), dg: so(x.dg), n: so(x.n), tre: !!x.tre });

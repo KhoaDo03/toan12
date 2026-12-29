@@ -28,7 +28,7 @@ const day = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
 const DE_CO_SAN = {
   gk1: ['Giữa học kỳ 1', day(1, 5), [12, 4, 6], 90], ck1: ['Cuối học kỳ 1', day(1, 10), [12, 4, 6], 90],
   gk2: ['Giữa học kỳ 2', day(11, 14), [12, 4, 6], 90], ck2: ['Cuối học kỳ 2', day(11, 19), [12, 4, 6], 90],
-  tn: ['Thi thử tốt nghiệp (phần lớp 12)', day(1, 19), [12, 4, 6], 90],
+  tt: ['Thi thử tốt nghiệp (đủ lớp 10, 11, 12)', [...day(1, 19), ...day(20, 25)], [12, 4, 6], 90], tn: ['Tốt nghiệp, chỉ phần lớp 12', day(1, 19), [12, 4, 6], 90],
 };
 CHUONG.forEach(([t, b], i) => DE_CO_SAN['c' + (i + 1)] = [`Chương ${i + 1}: ${t}`, b, [10, 2, 4], 45]);
 day(1, 19).forEach(b => DE_CO_SAN['b' + b] = [null, [b], [6, 1, 3], 20]);

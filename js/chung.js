@@ -39,6 +39,8 @@ const RNG = s => {
 };
 // Đăng ký câu: b bài, id, loai mc|tf|sa, muc 1..3, d tên dạng, g hàm sinh
 const cau = (b, id, loai, muc, d, g) => CAU.push({ b, id, loai, muc, d, g });
+// Dạng thêm từ đợt hai (cờ v2): chỉ vào đề có mã từ 2000000 và đề nâng cao, để đề cũ và bài đã làm không đổi
+const cau2 = (...a) => { cau(...a); CAU.at(-1).v2 = 1; };
 const timCau = id => CAU.find(c => c.id === id);
 // Cùng id + seed luôn ra đúng một câu, nhờ vậy lưu và chia sẻ đề rất gọn
 const sinh = (id, seed) => {

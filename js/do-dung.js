@@ -56,13 +56,14 @@
   const KM = 'toan12-dc2', mo = (t, b) => { if (b && !rong()) for (const k in H2) if (k !== t) H2[k].hidden = true; H2[t].hidden = !b; cap(); if (b && t === 'nhap') veN(); }, dong = () => { for (const k in H2) H2[k].hidden = true; cap(); };
   const cap = () => { for (const k in H2) document.body.classList.toggle('co-' + k, !H2[k].hidden); document.querySelectorAll('[data-dc]').forEach(b => b.setAttribute('aria-pressed', !H2[b.dataset.dc].hidden)); co(); }, nhoMo = () => { if (rong()) nho(KM, Object.keys(H2).filter(k => !H2[k].hidden).join() || 'dong'); };
   hop.addEventListener('click', e => { const b = e.target.closest('[data-dong]'); if (b) { mo(b.dataset.dong, false); nhoMo(); } });
+  const phien = () => { const k = location.hash; if (k !== khoa) { khoa = k; let c = null; try { c = JSON.parse(sessionStorage.getItem(KN)); } catch { } N = c?.[0] === k && c[1]?.length ? c[1] : [[]]; tr = 0; net = null; } };
+  document.addEventListener('click', e => { const b = e.target.closest?.('[data-dc]'); if (b) { mo(b.dataset.dc, H2[b.dataset.dc].hidden); if ($('.gio', app)) nhoMo(); } });
+  window.DUNG = { cap };
   const xem = () => {
-    const g = $('.gio', app); if (!g) { if (!H2.may.hidden || !H2.nhap.hidden) dong(); return; } if ($('.dc-nut', g)) return;
-    const d = document.createElement('div'); d.className = 'dc-nut'; d.innerHTML = `<button type="button" data-dc="nhap" aria-label="Nháp">${IC('but')}<span>Nháp</span></button><button type="button" data-dc="may" aria-label="Máy tính"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18H6zM9 6.500h6v3H9zM9 13h.1M12 13h.1M15 13h.1M9 17h.1M12 17h.1M15 17h.1"/></svg><span>Máy tính</span></button>`; g.insertBefore(d, $('#nop', g)); ro.disconnect(); ro.observe(g); dinh();
-    d.onclick = e => { const b = e.target.closest('button'); if (!b) return; mo(b.dataset.dc, H2[b.dataset.dc].hidden); nhoMo(); };
-    const k = location.hash; if (k !== khoa) { khoa = k; let c = null; try { c = JSON.parse(sessionStorage.getItem(KN)); } catch { } N = c?.[0] === k && c[1]?.length ? c[1] : [[]]; tr = 0; net = null; }
+    const g = $('.gio', app), bc = $('.bang-cau', app); phien(); if (!g) { if (!bc && (!H2.may.hidden || !H2.nhap.hidden)) dong(); else { ro.disconnect(); dinh(); cap(); } return; } if ($('.dc-nut', g)) return;
+    const d = document.createElement('div'); d.className = 'dc-nut'; d.innerHTML = NUTDC.replace(/^<div class="dc-nut">|<\/div>$/g, ''); g.insertBefore(d, $('#nop', g)); ro.disconnect(); ro.observe(g); dinh();
     const c = nho(KM) ?? 'may,nhap'; if (rong()) for (const k in H2) mo(k, c.includes(k)); else cap();
   };
-  const dinh = () => { const g = $('.gio', app); if (g) hop.style.setProperty('--tren', Math.round(parseFloat(getComputedStyle(g).top) + g.offsetHeight + 14) + 'px'); }, ro = new ResizeObserver(dinh); addEventListener('resize', () => { dinh(); co(); if (!rong() && !H2.may.hidden && !H2.nhap.hidden) mo('may', true); });
+  const dinh = () => { const g = $('.gio', app) || $('.dau'); if (g) hop.style.setProperty('--tren', Math.round(parseFloat(getComputedStyle(g).top) + g.offsetHeight + 14) + 'px'); }, ro = new ResizeObserver(dinh); addEventListener('resize', () => { dinh(); co(); if (!rong() && !H2.may.hidden && !H2.nhap.hidden) mo('may', true); });
   new MutationObserver(xem).observe(app, { childList: true }); xem();
 }
