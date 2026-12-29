@@ -1,0 +1,15 @@
+WEB TOÁN 12
+
+MỞ WEB
+- Bấm đúp vào index.html (cần có mạng để hiện công thức và phông chữ).
+- Hoặc chạy:  node may-chu.js   rồi vào http://localhost:5212/web-toan-12/
+
+THÊM VIDEO: mở js/cau-hinh.js
+- Video đã đăng YouTube: dán mã vào YOUTUBE, ví dụ  8: 'mã-video'.
+- Hoặc chép file vào thư mục video/ với tên v<số>.mp4.
+- Gắn video vào bài: sửa VIDEO_BAI.
+
+SỬA NỘI DUNG
+- Lý thuyết, ví dụ, dạng bài: js/bai/     (công thức viết giữa hai dấu $)
+- Câu hỏi tự đổi số: js/cau/              (sửa xong chạy: node kiem-tra/kt.js)
+- Phạm vi, số câu, thời gian đề thi: DE trong js/cau-hinh.js
