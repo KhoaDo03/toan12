@@ -28,7 +28,7 @@ const PHONG = (() => {
     const m = /^ng\/([A-Z0-9]{8})$/.exec(d); if (!m || (m[1] === p.pid)) return;
     if (o.roi) p.ng.delete(m[1]); else if (p.ng.has(m[1]) || p.ng.size < 60) p.ng.set(m[1], { pid: m[1], ten: tenGon(o.ten) || 'Bạn ẩn danh', van: so(o.van, 0, 1e6), n: so(o.n, 0, 99), nop: !!o.nop, d: so(o.d, 0, 10), dg: so(o.dg, 0, 99), tg: so(o.tg, 0, 1e5), den: giu ? Math.min(Date.now(), so(o.t, 0, 9e15)) : Date.now() }); veDS();
   };
-  const vanMoi = () => { if (!P.toi || P.toi.van !== P.ph.van) { P.toi = { ten: P.ten, van: P.ph.van, n: 0, nop: false, d: 0, dg: 0, tg: 0 }; P.tl = null; P.cau = null; P.bai = null; P.dang = ''; P.xem = false; } P.toi.ten = P.ten; P.ng.set(P.pid, { ...P.toi, pid: P.pid, den: Date.now() }); guiToi(); };
+  const vanMoi = () => { if (!P.toi || P.toi.van !== P.ph.van) { P.toi = { ten: P.ten, van: P.ph.van, n: 0, nop: false, d: 0, dg: 0, tg: 0 }; P.tl = null; P.cau = null; P.bai = null; P.luc = 0; P.dang = ''; P.xem = false; } P.toi.ten = P.ten; P.ng.set(P.pid, { ...P.toi, pid: P.pid, den: Date.now() }); guiToi(); };
   const capToi = o => { Object.assign(P.toi, o); P.ng.set(P.pid, { ...P.toi, pid: P.pid, den: Date.now() }); };
 
   const vao = async (ma, ten, chu, ph) => {
@@ -39,7 +39,7 @@ const PHONG = (() => {
   };
   let dem5 = 0;
   const nhip = () => { if (!P?.ph) { if (P && !P.chu && Date.now() - (P.bd ??= Date.now()) > 9000 && P.dang !== 'khong') { P.dang = 'khong'; khung('<h1>Không thấy phòng này</h1><p>Mã sai, hoặc chủ phòng đã đóng trang. Hỏi lại mã rồi thử lần nữa nhé.</p><a class="nut chinh" href="#/phong">Nhập mã khác</a>'); } return; } dem5++; if (dem5 % 10 === 0) guiPhong(); if (dem5 % 20 === 0) guiToi(); if (P.dang === 'dem' || P.dang === 'ban') ve(); };
-  const roi = () => { clearInterval(dongHo); if (P?.c) { if (P.toi && !P.toi.nop) gui('ng/' + P.pid, { roi: 1 }); const c = P.c; P = null; setTimeout(() => c.end(), 300); } P = null; };
+  const roi = () => { clearInterval(dongHo); if (P?.luc && P.gui !== P.luc) TK.dongBo(); if (P?.c) { if (P.toi && !P.toi.nop) gui('ng/' + P.pid, { roi: 1 }); const c = P.c; P = null; setTimeout(() => c.end(), 300); } P = null; };
 
   const khung = h => { $('#app').innerHTML = `<div class="khoi"><div class="hep">${h}</div></div>`; };
   const link = () => location.href.split('#')[0] + '#/phong/' + P.ma;
@@ -51,7 +51,7 @@ const PHONG = (() => {
   };
   const veBang = () => { const L = nguoi(), n = tong(), x = ketThuc(); $('#bang').innerHTML = L.map((q, i) => `<li class="${q.pid === P.pid ? 'toi' : ''} h${q.nop ? i + 1 : 0}"><span class="hang-so">${q.nop ? i + 1 : '…'}</span><span class="ten-ng">${esc(q.ten)}</span><span class="d-ng">${q.nop ? `<b>${String(Math.round(q.d * 100) / 100).replace('.', ',')}</b><small>${q.dg}/${n} câu · ${mm(q.tg)}</small>` : `<small>${mat(q) ? 'mất kết nối' : `đang làm ${q.n}/${n}`}</small>`}</span></li>`).join('');
     const d = L.filter(q => q.nop), v = d[0], t = $('#tin'); if (t) t.textContent = !x ? `Còn ${L.length - d.length} bạn đang làm. Bảng tự cập nhật.` : !v ? 'Hết giờ.' : d.length > 1 && d[1].d === v.d && d[1].tg === v.tg ? 'Hòa nhau rồi!' : d.length < 2 ? 'Phòng chỉ có một người nộp bài.' : v.pid === P.pid ? 'Em thắng rồi!' : `${v.ten} thắng ván này.`;
-    if ($('#loi-giai')) $('#loi-giai').hidden = !x || !P.bai; if ($('#van')) $('#van').hidden = !x; };
+    if (x && P.luc) { H().ghiPhong(P.luc, { ma: P.ma, bang: d.slice(0, 30).map(q => [q.ten, q.d, q.tg, q.pid === P.pid ? 1 : 0]) }); if (P.gui !== P.luc) { P.gui = P.luc; setTimeout(() => TK.dongBo(), 1500); } } if ($('#loi-giai')) $('#loi-giai').hidden = !x || !P.bai; if ($('#van')) $('#van').hidden = !x; };
   const chonDe = k => { const n = (t, ks) => `<optgroup label="${t}">${ks.map(x => `<option value="${x}"${x === k ? ' selected' : ''}>${esc(H().tenDe(x))} (${H().moTa(x)})</option>`).join('')}</optgroup>`; const K = Object.keys(DE); return `<select id="chon-de"><option value="tuy"${/^x/.test(k) ? ' selected' : ''}>Tự chọn bài, số câu, thời gian…</option>${n('Đấu nhanh', K.filter(x => /^q/.test(x)))}${n('Theo kỳ', K.filter(x => /^(gk|ck|tn)/.test(x)))}${n('Theo chương', K.filter(x => /^c\d/.test(x)))}${n('Theo bài', K.filter(x => /^b/.test(x)))}</select><div id="tuy"></div>`; };
   const ganChon = (k, bao) => { const f = v => { if (v === 'tuy') H().tuyChon($('#tuy'), bao, k); else { $('#tuy').innerHTML = ''; bao(v); } }; $('#chon-de').onchange = e => f(e.target.value); if (/^x/.test(k)) f('tuy'); };
   const ve = () => {
@@ -64,11 +64,11 @@ const PHONG = (() => {
     if (t < P.ph.tu) { const c = Math.ceil((P.ph.tu - t) / 1000); if (P.dang !== 'dem') { P.dang = 'dem'; khung(`<div class="dem-nguoc"><p>${esc(H().tenDe(P.ph.k))}</p><b id="dn"></b><p>Chuẩn bị giấy nháp!</p></div>`); } $('#dn').textContent = Math.min(c, 5); return; }
     if (!P.toi.nop && t < het()) {
       if (P.dang === 'thi') return; P.dang = 'thi'; let hen = 0; const van = P.ph.van;
-      H().lamThi(P.ph.k, P.ph.s, { het: het() - P.lech, tl: P.tl, cau: P.cau, doi: (tl, n, cau) => { if (!P || P.ph.van !== van) return; P.tl = tl; P.cau = cau; luu(); capToi({ n }); veDS(); clearTimeout(hen); hen = setTimeout(guiToi, 700); }, nop: (ds, r, dg, n) => { if (!P || P.ph.van !== van) return; clearTimeout(hen); P.bai = [P.ph.k, P.ph.s, ds, r]; capToi({ nop: true, n, d: r.diem, dg, tg: Math.round(Math.max(0, Math.min(nay(), het()) - P.ph.tu) / 1000) }); guiToi(); ve(); } });
+      H().lamThi(P.ph.k, P.ph.s, { het: het() - P.lech, tl: P.tl, cau: P.cau, doi: (tl, n, cau) => { if (!P || P.ph.van !== van) return; P.tl = tl; P.cau = cau; luu(); capToi({ n }); veDS(); clearTimeout(hen); hen = setTimeout(guiToi, 700); }, nop: (ds, r, dg, n, luc) => { if (!P || P.ph.van !== van) return; clearTimeout(hen); P.bai = [P.ph.k, P.ph.s, ds, r]; P.luc = luc; H().ghiPhong(luc, { ma: P.ma, bang: [] }); capToi({ nop: true, n, d: r.diem, dg, tg: Math.round(Math.max(0, Math.min(nay(), het()) - P.ph.tu) / 1000) }); guiToi(); ve(); } });
       $('.gio').insertAdjacentHTML('beforeend', '<div id="dua" class="dua" aria-label="Tiến độ cả phòng"></div>'); return veDS();
     }
     if (P.dang !== 'ban') {
-      P.dang = 'ban'; khung(`<h1>Bảng xếp hạng</h1><p id="tin" class="tin" role="status"></p><ol class="bang-xh" id="bang"></ol><p>Bằng điểm thì ai nộp sớm hơn xếp trên.</p><div class="hang"><button class="nut chinh" id="van" hidden ${P.chu ? '' : 'style="display:none"'}>Đấu ván nữa</button><button class="nut" id="loi-giai" hidden>Xem lời giải bài của em</button><a class="nut" href="#/phong">Rời phòng</a></div>${P.chu ? '' : '<p style="margin-top:12px">Chủ phòng bấm “Đấu ván nữa” thì trang này tự chuyển sang ván mới.</p>'}`); scrollTo(0, 0);
+      P.dang = 'ban'; khung(`<h1>Bảng xếp hạng</h1><p id="tin" class="tin" role="status"></p><ol class="bang-xh" id="bang"></ol><p>Bằng điểm thì ai nộp sớm hơn xếp trên.</p><div class="hang"><button class="nut chinh" id="van" hidden ${P.chu ? '' : 'style="display:none"'}>Đấu ván nữa</button><button class="nut" id="loi-giai" hidden>Xem câu sai của em</button><a class="nut" href="#/lich-su">Các trận đã chơi</a><a class="nut" href="#/phong">Rời phòng</a></div>${P.chu ? '' : '<p style="margin-top:12px">Chủ phòng bấm “Đấu ván nữa” thì trang này tự chuyển sang ván mới.</p>'}`); scrollTo(0, 0);
       $('#loi-giai').onclick = () => { P.xem = true; H().ketQua(...P.bai); $('#app .hep').insertAdjacentHTML('afterbegin', '<p class="khong-in"><button class="nut" id="ve-bang">Về bảng xếp hạng</button></p>'); $('#ve-bang').onclick = () => { P.xem = false; P.dang = ''; ve(); }; };
       $('#van').onclick = () => { if (!P.chu) return; P.ph = { ...P.ph, van: P.ph.van + 1, s: H().seedMoi(), tu: 0 }; vanMoi(); guiPhong(); ve(); };
     } veBang();
