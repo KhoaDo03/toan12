@@ -25,6 +25,22 @@ service cloud.firestore {
         allow delete: if toi(u) || laAdmin();
       }
     }
+    // Giao bài: admin ghi, người đã đăng nhập đọc được. Mỗi em nộp một bản, không sửa được, giờ nộp lấy theo máy chủ
+    match /giao/{g} {
+      allow read: if request.auth != null;
+      allow create, update, delete: if laAdmin();
+      match /nop/{u} {
+        allow read, delete: if toi(u) || laAdmin();
+        allow create: if toi(u) && exists(/databases/$(db)/documents/giao/$(g))
+          && request.resource.data.keys().hasOnly(['ten', 'lop', 'd', 'dg', 'n', 'tg', 't', 'sai', 'luc'])
+          && request.resource.data.luc == request.time
+          && request.resource.data.d is number && request.resource.data.d >= 0 && request.resource.data.d <= 10
+          && request.resource.data.dg is number && request.resource.data.n is number && request.resource.data.tg is number && request.resource.data.t is number
+          && request.resource.data.ten is string && request.resource.data.ten.size() <= 40
+          && request.resource.data.lop is string && request.resource.data.lop.size() <= 20
+          && request.resource.data.sai is string && request.resource.data.sai.size() <= 60;
+      }
+    }
     // Quyền admin: người đầu tiên tạo tay trong Firebase Console, sau đó admin cấp cho nhau
     match /admins/{u} {
       allow get: if toi(u) || laAdmin();

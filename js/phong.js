@@ -87,5 +87,5 @@ const PHONG = (() => {
     };
     $('#f-vao').onsubmit = e => { e.preventDefault(); const ten = layTen(); if (!ten) return; const m = hop ? ma : $('#ma-phong').value.trim().toUpperCase(); if (!/^[AB][A-Z2-9]{5}$/.test(m)) return bao('Mã phòng gồm 6 ký tự, bắt đầu bằng A hoặc B.'); history.replaceState(null, '', '#/phong/' + m); khung('<h1>Đang vào phòng…</h1>'); vao(m, ten).catch(loiMang); };
   };
-  return { trang, roi, get P() { return P; } };
+  return { trang, roi, chonDe, ganChon, get P() { return P; } };
 })();
