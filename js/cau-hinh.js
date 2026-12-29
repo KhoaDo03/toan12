@@ -29,3 +29,6 @@ const DE = {
 };
 CHUONG.forEach(([t, b], i) => DE['c' + (i + 1)] = [`Chương ${i + 1}: ${t}`, b, [10, 2, 4], 45]);
 day(1, 19).forEach(b => DE['b' + b] = [null, [b], [6, 1, 3], 20]);
+// Đề đấu nhanh cho phòng thi: 10 câu, 10 phút
+DE.q0 = ['Đấu nhanh: cả lớp 12', day(1, 19), [8, 0, 2], 10];
+CHUONG.forEach(([, b], i) => DE['q' + (i + 1)] = [`Đấu nhanh: chương ${i + 1}`, b, [8, 0, 2], 10]);
