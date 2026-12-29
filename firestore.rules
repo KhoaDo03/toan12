@@ -41,6 +41,24 @@ service cloud.firestore {
           && request.resource.data.sai is string && request.resource.data.sai.size() <= 60;
       }
     }
+    // Góp ý, báo lỗi: khách cũng gửi được nhưng không giả tên người khác; admin đọc, trả lời, xóa
+    match /gopy/{g} {
+      allow read, delete: if laAdmin() || (request.auth != null && resource.data.uid == request.auth.uid);
+      allow create: if request.resource.data.keys().hasOnly(['loai', 'ly', 'nd', 'trang', 'tieu', 'cau', 'vai', 'ten', 'lop', 'uid', 'may', 'xong', 'luc'])
+        && request.resource.data.luc == request.time && request.resource.data.xong == false
+        && request.resource.data.uid == (request.auth != null ? request.auth.uid : '')
+        && request.resource.data.loai in ['cau', 'chung']
+        && request.resource.data.ly is string && request.resource.data.ly.size() <= 40
+        && request.resource.data.nd is string && request.resource.data.nd.size() <= 1000
+        && request.resource.data.trang is string && request.resource.data.trang.size() <= 120
+        && request.resource.data.tieu is string && request.resource.data.tieu.size() <= 120
+        && request.resource.data.cau is string && request.resource.data.cau.size() <= 40
+        && request.resource.data.vai is string && request.resource.data.vai.size() <= 20
+        && request.resource.data.ten is string && request.resource.data.ten.size() <= 40
+        && request.resource.data.lop is string && request.resource.data.lop.size() <= 20
+        && request.resource.data.may is string && request.resource.data.may.size() <= 20;
+      allow update: if laAdmin() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['tl', 'xong']);
+    }
     // Quyền admin: người đầu tiên tạo tay trong Firebase Console, sau đó admin cấp cho nhau
     match /admins/{u} {
       allow get: if toi(u) || laAdmin();
