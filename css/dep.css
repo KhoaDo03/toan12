@@ -156,3 +156,9 @@ input,select{border-width:2px;border-radius:14px;min-height:48px;background:var(
 @media(max-width:560px){.gy{padding:16px 16px 20px}.cau .dd .bl{padding:5px 10px}.qt-dau .hang{width:100%}}
 @media print{.bl,.gy-bai,.gy-chan{display:none!important}}
 @media(max-width:820px){.cau .dd .bl{order:2}.cau .dd>span:last-of-type{order:3;flex-basis:100%}}
+/* tăng độ tương phản: chữ trắng trên nền màu đạt từ 4,5 trở lên */
+:root{--vdu:#0b7b55;--dg:#7038ec;--vi:#cc235e;--bt:#bd4800;--cth:#007086;--mo:light-dark(#535d8a,#aab4e0)}.k1{--c:#2a55f0}.k2{--c:#007086}.k3{--c:#bd4800}.k4{--c:#7038ec}.k5{--c:#0b7b55}.k6{--c:#c7245f}
+.ct-chuong button.k2{--c:#007086}.ct-chuong button.k3{--c:#bd4800}.ct-chuong button.k4{--c:#7038ec}.ct-chuong button.k5{--c:#0b7b55}.ct-chuong button.k6{--c:#c7245f}
+.ch-dau a,.bia h1 span,.cau .dd .mucdo,.cau .dd .bl{background:#00000030}.ch-dau a:hover,.cau .dd .bl:hover:not(:disabled){background:#0000004d}.muc2 .dd .mucdo,.muc2 .dd .bl{background:#00000014}
+.pa button:nth-child(2){--p:#7a35e8}.pa button:nth-child(3){--p:#bd4800}.pa button:nth-child(4){--p:#007086}.so-bai{color:light-dark(color-mix(in oklab,var(--c) 82%,#000),color-mix(in oklab,var(--c) 45%,#fff))}.mt-phim .p2{background:#bd4800}
+.vd .nut.chinh{--n:#0b7b55!important}.k3{--c:#b84500}
