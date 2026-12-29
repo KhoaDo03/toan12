@@ -22,13 +22,26 @@ const CHUONG = [
 ];
 // Đề thi: tên, phạm vi bài, số câu [trắc nghiệm, đúng/sai, trả lời ngắn], số phút
 const day = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
-const DE = {
+const DE_CO_SAN = {
   gk1: ['Giữa học kỳ 1', day(1, 5), [12, 4, 6], 90], ck1: ['Cuối học kỳ 1', day(1, 10), [12, 4, 6], 90],
   gk2: ['Giữa học kỳ 2', day(11, 14), [12, 4, 6], 90], ck2: ['Cuối học kỳ 2', day(11, 19), [12, 4, 6], 90],
   tn: ['Thi thử tốt nghiệp (phần lớp 12)', day(1, 19), [12, 4, 6], 90],
 };
-CHUONG.forEach(([t, b], i) => DE['c' + (i + 1)] = [`Chương ${i + 1}: ${t}`, b, [10, 2, 4], 45]);
-day(1, 19).forEach(b => DE['b' + b] = [null, [b], [6, 1, 3], 20]);
+CHUONG.forEach(([t, b], i) => DE_CO_SAN['c' + (i + 1)] = [`Chương ${i + 1}: ${t}`, b, [10, 2, 4], 45]);
+day(1, 19).forEach(b => DE_CO_SAN['b' + b] = [null, [b], [6, 1, 3], 20]);
 // Đề đấu nhanh cho phòng thi: 10 câu, 10 phút
-DE.q0 = ['Đấu nhanh: cả lớp 12', day(1, 19), [8, 0, 2], 10];
-CHUONG.forEach(([, b], i) => DE['q' + (i + 1)] = [`Đấu nhanh: chương ${i + 1}`, b, [8, 0, 2], 10]);
+DE_CO_SAN.q0 = ['Đấu nhanh: cả lớp 12', day(1, 19), [8, 0, 2], 10];
+CHUONG.forEach(([, b], i) => DE_CO_SAN['q' + (i + 1)] = [`Đấu nhanh: chương ${i + 1}`, b, [8, 0, 2], 10]);
+
+// Đề tự chọn: mọi lựa chọn nằm trong mã, ví dụ x10b31t15c0h = 10 câu, các bài theo mặt nạ bit 31, 15 phút, không giới hạn từng câu, h hỗn hợp (m: chỉ trắc nghiệm)
+const maTuy = o => `x${o.n}b${o.bai.reduce((s, b) => s + 2 ** (b - 1), 0)}t${o.t}c${o.c}${o.loai}`;
+const docTuy = k => {
+  const m = /^x(\d{1,2})b(\d{1,6})t(\d{1,3})c(\d{1,3})([hm])$/.exec(k); if (!m) return null; const [n, mask, t, c] = m.slice(1, 5).map(Number), bai = day(1, 19).filter(b => mask >> (b - 1) & 1);
+  return n < 1 || n > 50 || !bai.length || t > 180 || c > 600 || (c && c < 5) || (!t && !c) ? null : { n, bai, t, c, loai: m[5] };
+};
+const tenPhamVi = bai => { const L = []; let le = [...bai]; if (bai.length === 19) return 'cả lớp 12'; CHUONG.forEach(([, b], i) => { if (b.every(x => bai.includes(x))) { L.push(`chương ${i + 1}`); le = le.filter(x => !b.includes(x)); } }); if (le.length) L.push('bài ' + le.join(', ')); return L.join('; '); };
+// Mỗi đề: [tên, các bài, [trắc nghiệm, đúng/sai, trả lời ngắn], số phút, số giây mỗi câu]
+const DE = new Proxy(DE_CO_SAN, { get(g, k) {
+  if (typeof k !== 'string' || k in g) return g[k]; const o = docTuy(k); if (!o) return undefined; const tf = o.loai === 'h' ? Math.round(o.n * .15) : 0, mc = o.loai === 'h' ? Math.ceil(o.n * .6) : o.n, sa = Math.max(0, o.n - tf - mc);
+  return [`Đề tự chọn: ${tenPhamVi(o.bai)}`, o.bai, [o.n - tf - sa, tf, sa], o.c ? Math.min(o.t || 1e9, o.n * o.c / 60) : o.t, o.c];
+} });
