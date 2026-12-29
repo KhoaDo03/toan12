@@ -89,3 +89,11 @@ input,select{border-width:2px;border-radius:14px;min-height:48px;background:var(
 .bia+.m-bai-tap{padding-top:18px}.m-bai-tap .tab{margin-bottom:18px}
 @media(min-width:821px){.bc-o button{width:40px;height:40px}.bang-cau{padding:10px 20px 16px}.bc-tren{margin-bottom:6px}}
 @media(max-width:820px){.bia:has(+.m-bai-tap) h1{font-size:20px;padding-right:0}.bia:has(+.m-bai-tap) .tranh{display:none}.muc-chon{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-16px}.muc-chon button{flex:none}}
+/* hướng dẫn nhanh */
+.nut-hd{display:flex;align-items:center;gap:8px;border:0;background:#ffd23f;color:#3b2700;border-radius:12px;min-height:44px;padding:6px 14px 6px 8px;font:600 15.5px "Be Vietnam Pro",sans-serif;cursor:pointer;flex:none;position:relative}.nut-hd b{width:28px;height:28px;border-radius:50%;background:#3b2700;color:#ffd23f;display:grid;place-items:center;font:800 17px Lexend,sans-serif}.nut-hd:hover{background:#ffdf70}
+.nut-hd.moi::after{content:"";position:absolute;top:-4px;right:-4px;width:14px;height:14px;border-radius:50%;background:#e0324b;border:2px solid var(--the)}
+.hd-lop{position:fixed;inset:0;z-index:100}.hd-sang{position:absolute;border-radius:18px;box-shadow:0 0 0 4px #ffd23f,0 0 0 9999px #0b1030b8;pointer-events:none}
+.hd-the{position:absolute;width:min(360px,calc(100vw - 24px));background:var(--the);color:var(--chu);border-radius:20px;padding:16px 20px 20px;box-shadow:0 14px 40px #0007}.hd-the h2{font-size:21px;margin:2px 0 6px}.hd-the p{margin:0 0 16px;font-size:16.5px;line-height:1.5}.hd-dau{display:flex;justify-content:space-between;align-items:center}.hd-so{font:700 15px Lexend,sans-serif;color:var(--muc)}.hd-x{border:0;background:none;color:var(--mo);font-size:28px;line-height:1;width:44px;height:44px;margin:-8px -12px -4px 0;cursor:pointer}.hd-the .hang{justify-content:flex-end;flex-wrap:nowrap}.hd-the .chinh{min-width:110px}
+@media(max-width:1180px){.nut-hd span{display:none}.nut-hd{padding:6px 8px}}
+@media(max-width:820px){.nut-hd{margin-left:auto}.nut-tk{margin-left:0!important}.dau{gap:10px!important}}
+@media print{.hd-lop{display:none}}
