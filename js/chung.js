@@ -44,7 +44,7 @@ const timCau = id => CAU.find(c => c.id === id);
 const sinh = (id, seed) => {
   const c = timCau(id); if (!c) return null;
   for (let k = 0; k < 400; k++) {
-    const r = RNG(seed * 401 + k), q = c.g(r); if (!q) continue;
+    const r = RNG(seed * 401 + k), q = (seed >= 1e6 && c.moi || c.g)(r); if (!q) continue;
     if (c.loai === 'mc') {
       const o = [...new Set(q.o)]; if (o.length < 4) continue;
       const ds = [o[0], ...r.tron(o.slice(1)).slice(0, 3)], x = r.tron([0, 1, 2, 3]);

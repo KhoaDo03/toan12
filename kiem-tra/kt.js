@@ -149,14 +149,20 @@ Object.assign(K, {
   w19a: p => Math.round((p.m * p.x + p.n * p.y + p.q * p.z) / 10 + 1e-9) / 10, w19b: p => { const N = (p.a + p.c) * (p.d + p.e), i = p.a * N / (p.a + p.c), j = p.d * N / (p.d + p.e); return Math.round(i / (i + j) * 100 + 1e-9) / 100; }, w19c: p => (p.k ? p.B * (10 - p.x) : (10 - p.B) * p.y) / 100,
 });
 function tron4(x) { return Math.round(x * 1e4) / 1e4; }
+// Phép kiểm riêng cho bản mở rộng (js/cau/zmoi.js)
+const KM = {
+  t16b: p => o => { const m = /^\$\\(sin|cos).*frac\{(\d+)\}\{\\sqrt\{(\d+)\}\\cdot\\sqrt\{(\d+)\}/.exec(o); return m[1] === (p.k === 1 ? 'sin' : 'cos') && gan(m[2] / Math.sqrt(m[3] * m[4]), Math.abs(dot(p.u, p.v)) / dai(p.u) / dai(p.v)); },
+  w6b: p => o => { const D = {}; [[1, 2, 3], [4, -1, 0], [-2, 5, 1], [2, 2, -9]].slice(0, p.D.length).forEach((x, i) => D[p.D[i]] = x); D[p.G] = [0, 1, 2].map(i => p.D.reduce((s, x) => s + D[x][i], 0) / p.D.length); D[p.X] = [3, -2, 7]; const ve = t => { const s = [0, 0, 0]; for (const m of t.matchAll(/([+-]?)(\d?)\\overrightarrow\{(.)(.)\}/g)) tr(D[m[4]], D[m[3]]).forEach((x, i) => s[i] += (m[1] === '-' ? -1 : 1) * (+m[2] || 1) * x); return s; }, [l, r] = o.replace(/\$/g, '').split('='); return ve(l).every((x, i) => gan(x, ve(r)[i])); },
+  w13c: p => Math.PI * tp(x => (p.l ? p.k * (p.c ** 2 - x * x) : p.k * x * (p.c - x)) ** 2, p.a, p.c), b4a: p => o => { const f = ham(o.replace('y=', '')); return [-2, -1, 0, 1, 2.5].every(x => gan(f(x), P(p.c, x))); },
+};
 const N = +process.argv[2] || 150; let loi = 0, tong = 0; const dem = {};
 const bao = (c, i, m, q) => { loi++; dem[c.id] = (dem[c.id] || 0) + 1; if (dem[c.id] < 3) console.log(`LỖI ${c.id} đề ${i}: ${m}\n   ${q ? q.q.replace(/<svg.*?<\/svg>/s, '[hình]').slice(0, 260) : ''}\n   ${q ? JSON.stringify(q.pa ? { pa: q.pa, dung: q.dung } : q.a ?? q.y.map(y => y.slice(0, 2))) : ''}`); };
 const [pI, pN] = (process.argv[3] || '0/1').split('/').map(Number);
 for (const [ci, c] of CAU.entries()) { if (ci % pN !== pI) continue;
   if (!K[c.id]) { bao(c, 0, 'chưa có phép kiểm'); continue; }
-  for (let i = 1; i <= N; i++) {
+  for (let j0 = 1; j0 <= (c.moi ? 2 * N : N); j0++) { const i = j0 > N ? 1e6 + j0 : j0;
     let q; try { q = sinh(c.id, i); tong++; const het = JSON.stringify([q.q, q.o || 0, q.s || 0, q.y || 0, q.a ?? 0]); if (/NaN|undefined|Infinity|--|\+-|\+\+|null/.test(het.replace(/M[\d.\- LZHVml]+/g, ''))) bao(c, i, 'chữ lạ: ' + (het.match(/.{25}(NaN|undefined|Infinity|--|\+-|\+\+|null).{15}/) || [])[0]);
-      const k = K[c.id](q.p, q);
+      const k = (i >= 1e6 && KM[c.id] || K[c.id])(q.p, q);
       if (c.loai === 'mc') {
         if (new Set(q.pa).size !== 4) bao(c, i, 'trùng phương án', q);
         q.pa.forEach((o, j) => { const g = typeof k === 'function' ? k(o) : gan(so1(o.replace(/\\text\{ m\/s\}\^2|x=|t=|\^\\circ| nghìn con\/giờ| giây/g, '').trim()), k, 2e-4); if (g !== (j === q.dung)) bao(c, i, `phương án ${'ABCD'[j]} (${o}) ${g ? 'cũng đúng' : 'sai'}`, q); });

@@ -23,7 +23,7 @@ const PHONG = (() => {
     const d = kenh.slice(p.kenh.length + 1);
     if (d === 'phong') {
       if (p.chu || !DE[o.k] || !(o.s > 0) || !(o.van > 0)) return; if (!giu) p.lech = so(o.now, 0, 9e15) - Date.now();
-      const cu = p.ph; p.ph = { van: o.van, k: o.k, s: Math.floor(o.s) % 1e6, tu: o.tu > 0 ? o.tu : 0, ten: tenGon(o.ten) }; p.gap = Date.now(); if (!cu || cu.van !== p.ph.van) vanMoi(); if (!cu || cu.van !== p.ph.van || cu.tu !== p.ph.tu || cu.k !== p.ph.k) ve(); return;
+      const cu = p.ph; p.ph = { van: o.van, k: o.k, s: Math.floor(o.s) % 1e7, tu: o.tu > 0 ? o.tu : 0, ten: tenGon(o.ten) }; p.gap = Date.now(); if (!cu || cu.van !== p.ph.van) vanMoi(); if (!cu || cu.van !== p.ph.van || cu.tu !== p.ph.tu || cu.k !== p.ph.k) ve(); return;
     }
     const m = /^ng\/([A-Z0-9]{8})$/.exec(d); if (!m || (m[1] === p.pid)) return;
     if (o.roi) p.ng.delete(m[1]); else if (p.ng.has(m[1]) || p.ng.size < 60) p.ng.set(m[1], { pid: m[1], ten: tenGon(o.ten) || 'Bạn ẩn danh', van: so(o.van, 0, 1e6), n: so(o.n, 0, 99), nop: !!o.nop, d: so(o.d, 0, 10), dg: so(o.dg, 0, 99), tg: so(o.tg, 0, 1e5), den: giu ? Math.min(Date.now(), so(o.t, 0, 9e15)) : Date.now() }); veDS();
