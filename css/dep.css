@@ -1,5 +1,5 @@
 /* Giao diện: lớp hình thức đặt trên style.css */
-:root{--nen:light-dark(#fff,#1b2244);--trang:light-dark(#f4f6ff,#111731);--the:light-dark(#fff,#1b2244);--giay:light-dark(#eef2ff,#232c57);--chu:light-dark(#17204d,#eef1ff);--mo:light-dark(#5a6492,#aab4e0);--muc:light-dark(#2f5bff,#9db4ff);--ke:light-dark(#dde3fb,#333e74);--oly:light-dark(#e6ebff,#2a3363);--do:light-dark(#e0324b,#ff8593);--lt:#2f5bff;--vdu:#0f9467;--dg:#7a45f5;--vi:#e0336f;--bt:#d95300;--cth:#0089a0}
+:root{--nen:light-dark(#fff,#1b2244);--trang:light-dark(#d9e2ff,#0c1128);--the:light-dark(#fff,#1b2244);--giay:light-dark(#eef2ff,#232c57);--chu:light-dark(#17204d,#eef1ff);--mo:light-dark(#4a5482,#aab4e0);--muc:light-dark(#1f47dd,#9db4ff);--ke:light-dark(#c3cef5,#333e74);--oly:light-dark(#e6ebff,#2a3363);--do:light-dark(#c01c38,#ff8593);--lt:#2f5bff;--vdu:#0f9467;--dg:#7a45f5;--vi:#e0336f;--bt:#d95300;--cth:#0089a0}
 .k1{--c:#2f5bff}.k2{--c:#0089a0}.k3{--c:#d95300}.k4{--c:#7a45f5}.k5{--c:#0f9467}.k6{--c:#d92f6d}
 body{font-size:17px}h1,h2,h3{letter-spacing:-.01em}.khoi{padding-block:28px 56px}.khoi>.hep{margin-inline:auto}
 .ic{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
