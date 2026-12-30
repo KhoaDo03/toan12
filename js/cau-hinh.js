@@ -36,6 +36,16 @@ day(1, 19).forEach(b => DE_CO_SAN['b' + b] = [null, [b], [6, 1, 3], 20]);
 DE_CO_SAN.q0 = ['Đấu nhanh: cả lớp 12', day(1, 19), [8, 0, 2], 10];
 CHUONG.forEach(([, b], i) => DE_CO_SAN['q' + (i + 1)] = [`Đấu nhanh: chương ${i + 1}`, b, [8, 0, 2], 10]);
 
+// Đề theo mức điểm: m<mức><phạm vi>, ví dụ m1 (cả lớp 12), m2k1 (học kỳ 1), m4c3 (chương 3).
+// cau: mỗi loại câu gồm các cặp [mức độ 1 nhận biết, 2 thông hiểu, 3 vận dụng; số câu]
+const MUCDIEM = [null,
+  { t: 'Lấy lại gốc', nham: 'Dưới 5 điểm', mota: 'Toàn trắc nghiệm, phần lớn là câu nhận biết. Làm chắc từng công thức.', cau: { mc: [[1, 15], [2, 5]] }, phut: 40 },
+  { t: 'Trung bình', nham: 'Nhắm 5 đến 6,5', mota: 'Câu nhận biết và thông hiểu, bắt đầu có câu đúng/sai và trả lời ngắn.', cau: { mc: [[1, 7], [2, 5]], tf: [[2, 2]], sa: [[2, 4]] }, phut: 60 },
+  { t: 'Khá', nham: 'Nhắm 7 đến 8', mota: 'Không còn câu nhận biết, thêm câu vận dụng quen thuộc.', cau: { mc: [[2, 8]], tf: [[2, 2]], sa: [[2, 2], [3, 4]] }, phut: 75 },
+  { t: 'Luyện dạng khó', nham: 'Nhắm từ 8,5', mota: 'Chủ yếu là câu vận dụng trả lời ngắn, không đoán được đáp án.', cau: { tf: [[3, 2]], sa: [[3, 10]] }, phut: 90 }];
+const PHAMVI = [['', 'Cả lớp 12', day(1, 19)], ['k1', 'Học kỳ 1', day(1, 10)], ['k2', 'Học kỳ 2', day(11, 19)], ...CHUONG.map(([, b], i) => ['c' + (i + 1), `Chương ${i + 1}`, b])];
+[1, 2, 3, 4].forEach(m => PHAMVI.forEach(([v, t, b]) => { const M = MUCDIEM[m], n = l => (M.cau[l] || []).reduce((s, x) => s + x[1], 0); DE_CO_SAN[`m${m}${v}`] = [`Mức ${m}, ${M.t.toLowerCase()}: ${t.toLowerCase()}`, b, [n('mc'), n('tf'), n('sa')], M.phut]; }));
+
 // Đề tự chọn: mọi lựa chọn nằm trong mã, ví dụ x10b31t15c0h = 10 câu, các bài theo mặt nạ bit 31, 15 phút, không giới hạn từng câu, h hỗn hợp (m: chỉ trắc nghiệm)
 const maTuy = o => `x${o.n}b${o.bai.reduce((s, b) => s + 2 ** (b - 1), 0)}t${o.t}c${o.c}${o.loai}`;
 const docTuy = k => {
