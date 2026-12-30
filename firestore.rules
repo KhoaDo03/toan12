@@ -11,10 +11,18 @@ service cloud.firestore {
     function hopMa() { return (moi('gv') == '' && moi('ma') == '')
       || (resource != null && moi('gv') == resource.data.get('gv', '') && moi('ma') == resource.data.get('ma', ''))
       || (get(/databases/$(db)/documents/lop/$(moi('ma'))).data.gv == moi('gv') && get(/databases/$(db)/documents/lop/$(moi('ma'))).data.khoa == false); }
+    // Không ai tự xóa lẻ dữ liệu của mình. Muốn xóa thì xóa hẳn tài khoản: đánh dấu trong xoa/{uid} (phải vừa xác nhận đăng nhập), đánh dấu rồi không ghi lại hồ sơ được nữa
+    function dangXoa(u) { return toi(u) && exists(/databases/$(db)/documents/xoa/$(u)); }
+    match /xoa/{u} {
+      allow get: if toi(u) || laAdmin();
+      allow create: if toi(u) && request.resource.data.keys().hasOnly(['t']) && request.resource.data.t == request.time
+        && request.time.toMillis() / 1000 - request.auth.token.auth_time < 600;
+      allow list, delete: if laAdmin();
+    }
     // Hồ sơ: chủ tài khoản ghi; admin và thầy cô của em đó đọc, xếp lớp
     match /users/{u} {
       allow read: if toi(u) || laAdmin() || (laGV() && resource.data.gv == request.auth.uid);
-      allow create, update: if toi(u)
+      allow create, update: if toi(u) && !exists(/databases/$(db)/documents/xoa/$(u))
         && request.resource.data.keys().hasOnly(['ten', 'lop', 'tao', 'cuoi', 'soDe', 'tongDiem', 'dang', 'vai', 'gv', 'ma', 'nopg'])
         && moi('vai') in ['', 'hs', 'gv'] && request.resource.data.get('nopg', []) is list && request.resource.data.get('nopg', []).size() <= 2000 && hopMa()
         && request.resource.data.get('ten', '') is string && request.resource.data.get('ten', '').size() <= 40
@@ -25,7 +33,7 @@ service cloud.firestore {
       allow update: if laGV() && resource.data.gv == request.auth.uid && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['gv', 'ma', 'lop'])
         && moi('lop') is string && moi('lop').size() <= 20
         && ((moi('gv') == '' && moi('ma') == '') || (moi('gv') == request.auth.uid && get(/databases/$(db)/documents/lop/$(moi('ma'))).data.gv == request.auth.uid));
-      allow delete: if toi(u) || laAdmin();
+      allow delete: if dangXoa(u) || laAdmin();
       // Bài thi: nộp rồi không sửa được
       match /bai/{b} {
         allow read: if toi(u) || laAdmin() || hsCuaToi(u);
@@ -35,14 +43,14 @@ service cloud.firestore {
           && request.resource.data.d is number && request.resource.data.d >= 0 && request.resource.data.d <= 10
           && request.resource.data.tl is string && request.resource.data.tl.size() <= 6000
           && request.resource.data.ph is string && request.resource.data.ph.size() <= 4000;
-        allow delete: if toi(u) || laAdmin();
+        allow delete: if dangXoa(u) || laAdmin();
       }
     }
     // Danh sách thầy cô được duyệt: chỉ admin thêm
     match /gv/{u} {
       allow get: if toi(u) || laAdmin();
       allow list, create, update: if laAdmin();
-      allow delete: if toi(u) || laAdmin();
+      allow delete: if dangXoa(u) || laAdmin();
     }
     // Lớp: mã lớp là tên document. Biết mã thì xem được tên lớp, không liệt kê được lớp của người khác
     match /lop/{m} {
@@ -68,7 +76,8 @@ service cloud.firestore {
       allow update: if laAdmin() || (laGV() && resource.data.gv == request.auth.uid && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['han', 'lai']) && request.resource.data.han is number);
       allow delete: if laAdmin() || toi(resource.data.gv);
       match /nop/{u} {
-        allow read, delete: if toi(u) || laAdmin() || (laGV() && get(/databases/$(db)/documents/giao/$(g)).data.gv == request.auth.uid);
+        allow read: if toi(u) || laAdmin() || (laGV() && get(/databases/$(db)/documents/giao/$(g)).data.gv == request.auth.uid);
+        allow delete: if dangXoa(u) || laAdmin() || (laGV() && get(/databases/$(db)/documents/giao/$(g)).data.gv == request.auth.uid);
         allow create: if toi(u) && get(/databases/$(db)/documents/giao/$(g)).data.gv in ['', get(/databases/$(db)/documents/users/$(u)).data.get('gv', '')]
           && request.resource.data.keys().hasOnly(['ten', 'lop', 'd', 'dg', 'n', 'tg', 't', 'sai', 'luc'])
           && request.resource.data.luc == request.time
