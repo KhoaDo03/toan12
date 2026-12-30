@@ -165,25 +165,20 @@ const CONGTHUC = (s => {
 - $y(1)=1-3$.
 ! $x=1$, giá trị cực tiểu bằng $-2$
 = Hàm số đạt cực trị tại điểm cho trước :: f\text{ có đạo hàm, đạt cực trị tại }x_0\quad\Rightarrow f'(x_0)=0
-? Tìm $m$ để $y=x^3-mx^2+3$ đạt cực tiểu tại $x=2$.
-- $y'=3x^2-2mx$. Điều kiện cần: $y'(2)=12-4m=0$, suy ra $m=3$.
-- Thử lại: $y'=3x^2-6x$ đổi dấu từ $-$ sang $+$ qua $x=2$, đúng là cực tiểu.
-! $m=3$
-= Hàm bậc ba đồng biến trên ℝ :: a>0\quad\text{và }b^2-3ac\le0
-? Tìm $m$ để $y=x^3+3x^2+mx$ đồng biến trên $\mathbb R$.
-- Ở đây $a=1$, $b=3$, $c=m$. Điều kiện $a>0$ đã có.
-- $b^2-3ac=9-3m\le0\iff m\ge3$.
-! $m\ge3$
+? Hàm số $y=x^3-3x^2+3$ đạt cực tiểu tại điểm nào?
+- $y'=3x^2-6x=0$ khi $x=0$ hoặc $x=2$.
+- Qua $x=2$, $y'$ đổi dấu từ $-$ sang $+$. Qua $x=0$ thì ngược lại.
+! Cực tiểu tại $x=2$, $y=-1$
 = Hàm bậc ba có hai cực trị :: b^2-3ac>0
 ? Hàm số $y=x^3-3x^2+1$ có mấy điểm cực trị?
 - $a=1$, $b=-3$, $c=0$ nên $b^2-3ac=9>0$, có hai cực trị.
 - Cụ thể $y'=3x^2-6x=0$ khi $x=0$ hoặc $x=2$.
 ! Hai điểm cực trị
 = Hàm phân thức đơn điệu trên từng khoảng :: y=\frac{ax+b}{cx+d}\quad ad-bc>0:\text{ đồng biến}\quad ad-bc<0:\text{ nghịch biến}
-? Tìm $m$ để $y=\frac{x+m}{x+2}$ đồng biến trên từng khoảng xác định.
-- $ad-bc=1\cdot2-m\cdot1=2-m$.
-- Cần $2-m>0$. Không lấy dấu bằng vì khi đó hàm số là hằng số.
-! $m<2$
+? Hàm số $y=\frac{2x+1}{x+3}$ đồng biến hay nghịch biến?
+- $ad-bc=2\cdot3-1\cdot1=5>0$.
+- Vậy $y'=\frac{5}{(x+3)^2}>0$ với mọi $x\ne-3$.
+! Đồng biến trên $(-\infty;-3)$ và $(-3;+\infty)$
 # Giá trị lớn nhất, nhỏ nhất :: 2
 = Trên đoạn [a; b] :: \text{so sánh }f(a),\ f(b),\ f(x_i)\quad\text{với }f'(x_i)=0
 ? Tìm giá trị lớn nhất, nhỏ nhất của $y=x^3-3x$ trên $[0;2]$.

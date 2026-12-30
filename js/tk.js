@@ -90,7 +90,7 @@ const TK = (() => {
   let DS = null, LS = null, loc = { q: '', lop: '', ma: '', xep: 'cuoi' };
   // Quản trị lấy mọi tài khoản (kèm vai thật), thầy cô chỉ lấy học sinh của mình
   const dsHS = async () => { if (!admin) return DS = await may.dsCua(U.uid); const [d, a, g] = await Promise.all([may.ds(), may.dsAdmin(), may.dsGV()]), A = new Set(a), G = new Set(g.map(x => x.uid)); d.forEach(x => { x.q = A.has(x.uid) ? 'admin' : G.has(x.uid) ? 'gv' : ''; }); return DS = d; };
-  const yeu = (dang, n = 5, it = 1) => Object.entries(dang || {}).map(([id, x]) => [id, so(x?.d), so(x?.n)]).filter(([id, d, t]) => timCau(id) && t >= it && d < t).sort((a, b) => (b[2] - b[1]) - (a[2] - a[1]) || a[1] / a[2] - b[1] / b[2]).slice(0, n), tb = x => so(x.soDe) ? so(x.tongDiem) / x.soDe : null;
+  const yeu = (dang, n = 5, it = 1) => Object.entries(dang || {}).map(([id, x]) => [id, so(x?.d), so(x?.n)]).filter(([id, d, t]) => timCau(id) && !BO.has(id) && t >= it && d < t).sort((a, b) => (b[2] - b[1]) - (a[2] - a[1]) || a[1] / a[2] - b[1] / b[2]).slice(0, n), tb = x => so(x.soDe) ? so(x.tongDiem) / x.soDe : null;
   const ngay = t => t ? new Date(t).toLocaleString('vi-VN', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) : '';
   const gopDang = ds => { const o = {}; ds.forEach(x => Object.entries(x.dang || {}).forEach(([k, v]) => { const y = o[k] = o[k] || { d: 0, n: 0 }; y.d += so(v?.d); y.n += so(v?.n); })); return o; };
   const theDang = L => L.map(([id, d, n]) => `<div class="thanh"><span>${timCau(id).b < 20 ? `Bài ${timCau(id).b}` : `Lớp ${BAI[timCau(id).b].lop}`}. ${esc(timCau(id).d)}</span><i style="--w:${d / n * 100}%"></i><small>đúng ${d}/${n}</small></div>`).join('') || '<p>Chưa đủ dữ liệu.</p>';

@@ -9,10 +9,9 @@ const VIDEO_BAI = {                 // bài học -> các video
 };
 const VIDEO_TEN = { 0: 'Tổng hợp Nguyên hàm – Tích phân', 1: 'Nguyên hàm', 2: 'Tích phân: bài tập cơ bản', 3: 'Tích phân: bài tập thực tế', 4: 'Diện tích và thể tích', 5: 'Phương trình mặt phẳng', 6: 'Phương trình đường thẳng', 7: 'Phương trình mặt cầu', 8: 'Giảng kỹ: Nguyên hàm hàm lũy thừa', 9: 'Giảng kỹ: Cách tính tích phân', 10: 'Giảng kỹ: Diện tích hình phẳng', 11: 'Giảng kỹ: Viết phương trình mặt phẳng', 12: 'Giảng kỹ: Viết phương trình đường thẳng', 13: 'Giảng kỹ: Phương trình mặt cầu',
   14: 'Giảng kỹ: Đơn điệu và cực trị', 15: 'Giảng kỹ: Giá trị lớn nhất, nhỏ nhất', 16: 'Giảng kỹ: Đường tiệm cận', 17: 'Giảng kỹ: Khảo sát và vẽ đồ thị', 18: 'Giảng kỹ: Đạo hàm trong thực tế', 19: 'Giảng kỹ: Vectơ trong không gian', 20: 'Giảng kỹ: Hệ trục tọa độ Oxyz', 21: 'Giảng kỹ: Tính toán với tọa độ', 22: 'Giảng kỹ: Khoảng biến thiên, tứ phân vị', 23: 'Giảng kỹ: Phương sai, độ lệch chuẩn', 24: 'Giảng kỹ: Góc trong không gian', 25: 'Giảng kỹ: Xác suất có điều kiện', 26: 'Giảng kỹ: Xác suất toàn phần và Bayes' };
-// Video ngắn chữa một dạng khó: video -> các dạng câu hỏi (mã dạng trong js/cau). Bài k có video 26 + k.
-const VIDEO_DANG = { 27: ['n1a', 'b1f'], 28: ['t2a'], 29: ['n3a'], 30: ['b4e'], 31: ['w5b'], 32: ['w6a'], 33: ['n7b'], 34: ['t8c'], 35: ['n9a'], 36: ['n10a'], 37: ['n11a'], 38: ['w12b'], 39: ['w13a'], 40: ['n14a'], 41: ['t15c'], 42: ['n16a'], 43: ['d17f'], 44: ['n18a'], 45: ['w19b', 'e19e'] };
-Object.assign(VIDEO_TEN, { 27: 'Chữa dạng khó: Tìm m để hàm bậc ba đồng biến', 28: 'Chữa dạng khó: Tìm m khi biết giá trị lớn nhất', 29: 'Chữa dạng khó: Đếm tiệm cận khi tử và mẫu có nghiệm chung', 30: 'Chữa dạng khó: Tìm m để phương trình có ba nghiệm', 31: 'Chữa dạng khó: Đường gấp khúc ngắn nhất qua bờ sông', 32: 'Chữa dạng khó: Hợp lực của ba lực trong không gian', 33: 'Chữa dạng khó: Giá trị nhỏ nhất của MA² + MB²', 34: 'Chữa dạng khó: Diện tích tam giác trong không gian', 35: 'Chữa dạng khó: Tìm tần số khi biết trung vị', 36: 'Chữa dạng khó: Tìm tần số từ số trung bình, rồi tính phương sai', 37: 'Chữa dạng khó: Nguyên hàm của hàm cho bởi hai công thức', 38: 'Chữa dạng khó: Quãng đường khi vận tốc đổi nhiều giai đoạn', 39: 'Chữa dạng khó: Thể tích ly có lòng hình parabol', 40: 'Chữa dạng khó: Mặt phẳng tạo tứ diện có thể tích nhỏ nhất', 41: 'Chữa dạng khó: Hình chiếu của điểm lên mặt phẳng', 42: 'Chữa dạng khó: Góc giữa hai mặt bên của hình chóp', 43: 'Chữa dạng khó: Mặt phẳng cắt mặt cầu theo đường tròn', 44: 'Chữa dạng khó: Biết lần sau, tính xác suất lần trước', 45: 'Chữa dạng khó: Công thức Bayes: con thỏ từ chuồng nào?' });
-for (const v in VIDEO_DANG) VIDEO_BAI[v - 26].push(+v);
+// Video ngắn chữa một dạng khó: video -> các dạng câu hỏi (mã dạng trong js/cau). Đang soạn lại, chưa có video nào.
+const VIDEO_DANG = {};
+// Mỗi video thêm vào VIDEO_BAI của bài và VIDEO_TEN ở trên.
 const videoCua = id => +Object.keys(VIDEO_DANG).find(v => MUCLUC[v] && VIDEO_DANG[v].includes(id)) || 0;
 // ===== TÀI KHOẢN: dán cấu hình Firebase vào đây (các giá trị này được phép công khai, quyền do luật Firestore giữ) =====
 const FIREBASE = { apiKey: 'AIzaSyCqGTrlq7BE5bs4bWeu-4Dog_7srr9fMyE', authDomain: 'toan12-4b20e.firebaseapp.com', projectId: 'toan12-4b20e', appId: '1:317856439813:web:33f2afa3196a47bfb6866c' };
@@ -41,15 +40,28 @@ day(1, 19).forEach(b => DE_CO_SAN['b' + b] = [null, [b], [6, 1, 3], 20]);
 DE_CO_SAN.q0 = ['Đấu nhanh: cả lớp 12', day(1, 19), [8, 0, 2], 10];
 CHUONG.forEach(([, b], i) => DE_CO_SAN['q' + (i + 1)] = [`Đấu nhanh: chương ${i + 1}`, b, [8, 0, 2], 10]);
 
-// Đề theo mức điểm: m<mức><phạm vi>, ví dụ m1 (cả lớp 12), m2k1 (học kỳ 1), m4c3 (chương 3).
-// cau: mỗi loại câu gồm các cặp [mức độ 1 nhận biết, 2 thông hiểu, 3 vận dụng; số câu]
+// ===== DẠNG BÀI =====
+// BO: dạng thừa so với chương trình 2018, không hiện và không vào đề nữa (vẫn giữ trong kho để mở lại được bài làm cũ).
+// CAO: dạng tầm 9 đến 10 điểm, mỗi đề chỉ cho rất ít.
+const BO = new Set(['b1f', 'w1b', 'n1a', 'n1b', 't2a', 't3b', 'b4e', 'n7c', 'n11b', 'w15b', 'd17d', 'd17e', 'd17f']);
+const CAO = new Set(['w5a', 'w5b', 'n3b', 'n6a', 'n7b', 'n10b', 'w13b', 'n14a', 'n16a', 'w17b']);
+// Đổi kho câu hoặc cách ra đề thì đề cùng mã sẽ khác đi. Bài làm trước mốc này mở lại bằng cách ra đề cũ.
+const MOC_DE = 1798636063344;
+
+// Đề theo mức điểm: m<mức><phạm vi>, ví dụ m1 (cả lớp 12), m2k1 (học kỳ 1), m4c3 (chương 3), m2b5 (bài 5).
+// cau: mỗi loại câu gồm các cặp [mức độ 1 nhận biết, 2 thông hiểu, 3 vận dụng; số câu]; cu: cách chia trước MOC_DE; cao: số dạng 9-10 điểm được phép
 const MUCDIEM = [null,
-  { t: 'Lấy lại gốc', nham: 'Dưới 5 điểm', mota: 'Toàn trắc nghiệm, phần lớn là câu nhận biết. Làm chắc từng công thức.', cau: { mc: [[1, 15], [2, 5]] }, phut: 40 },
-  { t: 'Trung bình', nham: 'Nhắm 5 đến 6,5', mota: 'Câu nhận biết và thông hiểu, bắt đầu có câu đúng/sai và trả lời ngắn.', cau: { mc: [[1, 7], [2, 5]], tf: [[2, 2]], sa: [[2, 4]] }, phut: 60 },
-  { t: 'Khá', nham: 'Nhắm 7 đến 8', mota: 'Không còn câu nhận biết, thêm câu vận dụng quen thuộc.', cau: { mc: [[2, 8]], tf: [[2, 2]], sa: [[2, 2], [3, 4]] }, phut: 75 },
-  { t: 'Luyện dạng khó', nham: 'Nhắm từ 8,5', mota: 'Chủ yếu là câu vận dụng trả lời ngắn, không đoán được đáp án.', cau: { tf: [[3, 2]], sa: [[3, 10]] }, phut: 90 }];
-const PHAMVI = [['', 'Cả lớp 12', day(1, 19)], ['k1', 'Học kỳ 1', day(1, 10)], ['k2', 'Học kỳ 2', day(11, 19)], ...CHUONG.map(([, b], i) => ['c' + (i + 1), `Chương ${i + 1}`, b])];
+  { t: 'Lấy lại gốc', nham: 'Dưới 5 điểm', mota: 'Toàn trắc nghiệm, phần lớn là câu nhận biết. Làm chắc từng công thức.', cau: { mc: [[1, 15], [2, 5]] }, cao: 0, phut: 40 },
+  { t: 'Trung bình', nham: 'Nhắm 5 đến 6,5', mota: 'Câu nhận biết và thông hiểu, bắt đầu có câu đúng/sai và trả lời ngắn.', cau: { mc: [[1, 7], [2, 5]], tf: [[2, 2]], sa: [[2, 4]] }, cao: 0, phut: 60 },
+  { t: 'Khá', nham: 'Nhắm 6,5 đến 8', mota: 'Chủ yếu thông hiểu, thêm vài câu vận dụng quen thuộc.', cau: { mc: [[1, 2], [2, 8]], tf: [[2, 2]], sa: [[2, 3], [3, 2]] }, cu: { mc: [[2, 8]], tf: [[2, 2]], sa: [[2, 2], [3, 4]] }, cao: 0, phut: 70 },
+  { t: 'Giữ chắc 8 đến 9', nham: 'Nhắm 8 đến 9', mota: 'Nhiều câu vận dụng hay ra. Câu tầm 9, 10 điểm chỉ thoáng qua.', cau: { mc: [[2, 6]], tf: [[2, 1], [3, 1]], sa: [[2, 2], [3, 5]] }, cu: { tf: [[3, 2]], sa: [[3, 10]] }, cao: 1, phut: 80 }];
+const PHAMVI = [['', 'Cả lớp 12', day(1, 19)], ['k1', 'Học kỳ 1', day(1, 10)], ['k2', 'Học kỳ 2', day(11, 19)], ...CHUONG.map(([, b], i) => ['c' + (i + 1), `Chương ${i + 1}`, b]), ...day(1, 19).map(b => ['b' + b, `Bài ${b}`, [b]])];
 [1, 2, 3, 4].forEach(m => PHAMVI.forEach(([v, t, b]) => { const M = MUCDIEM[m], n = l => (M.cau[l] || []).reduce((s, x) => s + x[1], 0); DE_CO_SAN[`m${m}${v}`] = [`Mức ${m}, ${M.t.toLowerCase()}: ${t.toLowerCase()}`, b, [n('mc'), n('tf'), n('sa')], M.phut]; }));
+
+// Đề từ các dạng tự chọn: d<số câu>x<các mã dạng viết liền>, ví dụ d10xb1bw2a, nhiều nhất 8 dạng
+const maDang = (n, ids) => `d${n}x${ids.join('')}`;
+const docDang = k => { const m = /^d(\d{1,2})x((?:[a-z]\d{1,2}[a-z]){1,8})$/.exec(k); if (!m) return null; const ids = m[2].match(/[a-z]\d{1,2}[a-z]/g), n = +m[1]; return n < 1 || n > 30 || new Set(ids).size !== ids.length || ids.some(i => !timCau(i) || BO.has(i)) ? null : { n, ids }; };
+const deDang = ({ n, ids }) => { const c = Array.from({ length: n }, (_, i) => timCau(ids[i % ids.length])), d = l => c.filter(x => x.loai === l).length; return [ids.length === 1 ? `Luyện dạng: ${timCau(ids[0]).d}` : `Luyện ${ids.length} dạng tự chọn`, [...new Set(ids.map(i => timCau(i).b))].sort((a, b) => a - b), [d('mc'), d('tf'), d('sa')], Math.max(5, Math.ceil(c.reduce((s, x) => s + [0, 1.5, 3, 5][x.muc], 0) / 5) * 5)]; };
 
 // Đề tự chọn: mọi lựa chọn nằm trong mã, ví dụ x10b31t15c0h = 10 câu, các bài theo mặt nạ bit 31, 15 phút, không giới hạn từng câu, h hỗn hợp (m: chỉ trắc nghiệm)
 const maTuy = o => `x${o.n}b${o.bai.reduce((s, b) => s + 2 ** (b - 1), 0)}t${o.t}c${o.c}${o.loai}`;
@@ -60,6 +72,6 @@ const docTuy = k => {
 const tenPhamVi = bai => { const L = []; let le = [...bai]; if (bai.length === 19) return 'cả lớp 12'; CHUONG.forEach(([, b], i) => { if (b.every(x => bai.includes(x))) { L.push(`chương ${i + 1}`); le = le.filter(x => !b.includes(x)); } }); if (le.length) L.push('bài ' + le.join(', ')); return L.join('; '); };
 // Mỗi đề: [tên, các bài, [trắc nghiệm, đúng/sai, trả lời ngắn], số phút, số giây mỗi câu]
 const DE = new Proxy(DE_CO_SAN, { get(g, k) {
-  if (typeof k !== 'string' || k in g) return g[k]; const o = docTuy(k); if (!o) return undefined; const tf = o.loai === 'h' ? Math.round(o.n * .15) : 0, mc = o.loai === 'h' ? Math.ceil(o.n * .6) : o.n, sa = Math.max(0, o.n - tf - mc);
+  if (typeof k !== 'string' || k in g) return g[k]; const dg = docDang(k); if (dg) return deDang(dg); const o = docTuy(k); if (!o) return undefined; const tf = o.loai === 'h' ? Math.round(o.n * .15) : 0, mc = o.loai === 'h' ? Math.ceil(o.n * .6) : o.n, sa = Math.max(0, o.n - tf - mc);
   return [`Đề tự chọn: ${tenPhamVi(o.bai)}`, o.bai, [o.n - tf - sa, tf, sa], o.c ? Math.min(o.t || 1e9, o.n * o.c / 60) : o.t, o.c];
 } });

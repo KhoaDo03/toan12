@@ -19,9 +19,9 @@ vd: [{ d: T`Tìm khoảng đơn điệu và cực trị của $y=x^3-3x^2-9x+1$.
 dang: [
 { t: 'Đọc bảng biến thiên', id: 'b1a', nb: 'Đề cho sẵn bảng, hỏi khoảng đồng biến, nghịch biến hoặc cực trị.', c: [T`Khoảng đơn điệu: nhìn dấu $y'$, lấy số ở dòng $x$.`, T`Điểm cực trị: lấy ở dòng $x$. Giá trị cực trị: lấy ở dòng $y$.`], d: T`Hàm số có $y'>0$ trên $(-\infty;0)$ và $(2;+\infty)$, $y'<0$ trên $(0;2)$. Hàm số nghịch biến trên khoảng nào?`, g: [T`$y'<0$ ứng với nghịch biến.`], k: T`$(0;2)$` },
 { t: 'Tìm cực trị bằng đạo hàm', id: 'b1b', nb: 'Đề cho công thức hàm số.', c: [T`Giải $y'=0$.`, T`Xét dấu $y'$ hai bên từng nghiệm.`, T`Thay vào $y$ nếu hỏi giá trị cực trị.`], d: T`Tìm giá trị cực tiểu của $y=x^4-2x^2+5$.`, g: [T`$y'=4x^3-4x=4x(x-1)(x+1)$, nghiệm $-1;0;1$.`, T`Dấu $y'$: $-,+,-,+$ nên cực tiểu tại $x=\pm1$.`], k: T`$y_{CT}=y(\pm1)=4$` },
-{ t: 'Tìm tham số m để hàm bậc ba đơn điệu', id: 'b1f', nb: T`Đề hỏi $m$ để hàm số đồng biến (nghịch biến) trên $\mathbb{R}$.`, c: [T`Tính $y'=ax^2+bx+c$.`, T`Đồng biến trên $\mathbb{R}$: $a>0$ và $\Delta\le0$. Nghịch biến: $a<0$ và $\Delta\le0$.`], d: T`Tìm $m$ để $y=x^3-3mx^2+3x$ đồng biến trên $\mathbb{R}$.`, g: [T`$y'=3(x^2-2mx+1)$.`, T`$\Delta'=m^2-1\le0$.`], k: T`$-1\le m\le1$` }],
+{ t: 'Đếm cực trị khi biết đạo hàm', id: 'b1c', nb: T`Đề cho $f'(x)$ dạng tích, hỏi số điểm cực trị.`, c: [T`Tìm các nghiệm của $f'(x)=0$.`, T`Nghiệm có số mũ lẻ thì $f'$ đổi dấu, là điểm cực trị. Số mũ chẵn thì không.`], d: T`Cho $f'(x)=(x-2)^3(x-4)^4(x-3)$. Hàm số có mấy điểm cực trị?`, g: [T`Nghiệm $x=2$ (mũ $3$), $x=4$ (mũ $4$), $x=3$ (mũ $1$).`, T`Số mũ lẻ: $x=2$ và $x=3$.`], k: 'Có 2 điểm cực trị' }],
 loi: [T`Viết "đồng biến trên $(-\infty;-1)\cup(3;+\infty)$". Phải viết là đồng biến trên **từng khoảng**, nối bằng chữ "và".`, T`Thấy $f'(x_0)=0$ là kết luận cực trị, quên kiểm tra đổi dấu. Ví dụ $y=x^3$ không có cực trị.`],
-ct: [['Đồng biến', T`f'(x)>0`], ['Nghịch biến', T`f'(x)<0`], ['Hàm bậc ba đồng biến trên ℝ', T`a>0,\ b^2-3ac\le0`]] };
+ct: [['Đồng biến', T`f'(x)>0`], ['Nghịch biến', T`f'(x)<0`]] };
 
 BAI[2] = { t: 'Giá trị lớn nhất và giá trị nhỏ nhất', mt: ['Phân biệt giá trị lớn nhất với giá trị cực đại', 'Tìm GTLN, GTNN trên đoạn và trên khoảng'],
 lt: [
