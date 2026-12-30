@@ -3,19 +3,32 @@ service cloud.firestore {
   match /databases/{db}/documents {
     function toi(u) { return request.auth != null && request.auth.uid == u; }
     function laAdmin() { return request.auth != null && exists(/databases/$(db)/documents/admins/$(request.auth.uid)); }
-    // Hồ sơ: chủ tài khoản ghi, admin chỉ đọc và xóa
+    // Thầy cô: chỉ người admin duyệt (có document trong gv) mới có quyền, và chỉ với học sinh đã vào lớp của mình
+    function laGV() { return request.auth != null && exists(/databases/$(db)/documents/gv/$(request.auth.uid)); }
+    function hsCuaToi(u) { return laGV() && get(/databases/$(db)/documents/users/$(u)).data.gv == request.auth.uid; }
+    function moi(k) { return request.resource.data.get(k, ''); }
+    // Học sinh tự vào lớp bằng mã (lớp đang nhận), tự rời lớp, hoặc giữ nguyên
+    function hopMa() { return (moi('gv') == '' && moi('ma') == '')
+      || (resource != null && moi('gv') == resource.data.get('gv', '') && moi('ma') == resource.data.get('ma', ''))
+      || (get(/databases/$(db)/documents/lop/$(moi('ma'))).data.gv == moi('gv') && get(/databases/$(db)/documents/lop/$(moi('ma'))).data.khoa == false); }
+    // Hồ sơ: chủ tài khoản ghi; admin và thầy cô của em đó đọc, xếp lớp
     match /users/{u} {
-      allow read: if toi(u) || laAdmin();
+      allow read: if toi(u) || laAdmin() || (laGV() && resource.data.gv == request.auth.uid);
       allow create, update: if toi(u)
-        && request.resource.data.keys().hasOnly(['ten', 'lop', 'tao', 'cuoi', 'soDe', 'tongDiem', 'dang'])
+        && request.resource.data.keys().hasOnly(['ten', 'lop', 'tao', 'cuoi', 'soDe', 'tongDiem', 'dang', 'vai', 'gv', 'ma', 'nopg'])
+        && moi('vai') in ['', 'hs', 'gv'] && request.resource.data.get('nopg', []) is list && request.resource.data.get('nopg', []).size() <= 2000 && hopMa()
         && request.resource.data.get('ten', '') is string && request.resource.data.get('ten', '').size() <= 40
         && request.resource.data.get('lop', '') is string && request.resource.data.get('lop', '').size() <= 20
         && request.resource.data.get('soDe', 0) is number && request.resource.data.get('tongDiem', 0) is number
         && request.resource.data.get('dang', {}) is map && request.resource.data.get('dang', {}).size() <= 400;
+      allow update: if laAdmin() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['gv', 'ma', 'lop', 'vai']);
+      allow update: if laGV() && resource.data.gv == request.auth.uid && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['gv', 'ma', 'lop'])
+        && moi('lop') is string && moi('lop').size() <= 20
+        && ((moi('gv') == '' && moi('ma') == '') || (moi('gv') == request.auth.uid && get(/databases/$(db)/documents/lop/$(moi('ma'))).data.gv == request.auth.uid));
       allow delete: if toi(u) || laAdmin();
       // Bài thi: nộp rồi không sửa được
       match /bai/{b} {
-        allow read: if toi(u) || laAdmin();
+        allow read: if toi(u) || laAdmin() || hsCuaToi(u);
         allow create: if toi(u)
           && request.resource.data.keys().hasOnly(['k', 's', 'd', 't', 'dg', 'n', 'tg', 'tl', 'ph'])
           && request.resource.data.k is string && request.resource.data.k.size() <= 40
@@ -25,13 +38,38 @@ service cloud.firestore {
         allow delete: if toi(u) || laAdmin();
       }
     }
-    // Giao bài: admin ghi, người đã đăng nhập đọc được. Mỗi em nộp một bản, không sửa được, giờ nộp lấy theo máy chủ
+    // Danh sách thầy cô được duyệt: chỉ admin thêm
+    match /gv/{u} {
+      allow get: if toi(u) || laAdmin();
+      allow list, create, update: if laAdmin();
+      allow delete: if toi(u) || laAdmin();
+    }
+    // Lớp: mã lớp là tên document. Biết mã thì xem được tên lớp, không liệt kê được lớp của người khác
+    match /lop/{m} {
+      allow get: if request.auth != null;
+      allow list: if laAdmin() || (request.auth != null && resource.data.gv == request.auth.uid);
+      allow create: if (laGV() || laAdmin()) && m.matches('[A-Z0-9]{6}') && request.resource.data.keys().hasOnly(['ten', 'gv', 'tenGv', 'tao', 'khoa'])
+        && request.resource.data.gv == request.auth.uid && request.resource.data.ten is string && request.resource.data.ten.size() > 0 && request.resource.data.ten.size() <= 20
+        && request.resource.data.tenGv is string && request.resource.data.tenGv.size() <= 40 && request.resource.data.tao is number && request.resource.data.khoa is bool;
+      allow update: if (laAdmin() || (laGV() && resource.data.gv == request.auth.uid))
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['ten', 'khoa', 'tenGv'])
+        && request.resource.data.ten is string && request.resource.data.ten.size() > 0 && request.resource.data.ten.size() <= 20 && request.resource.data.tenGv is string && request.resource.data.tenGv.size() <= 40 && request.resource.data.khoa is bool;
+      allow delete: if laAdmin() || toi(resource.data.gv);
+    }
+    // Giao bài: gv rỗng là bài admin giao chung; có gv thì chỉ thầy cô đó và học sinh của họ thấy. Mỗi em nộp một bản, không sửa được, giờ nộp lấy theo máy chủ
     match /giao/{g} {
-      allow read: if request.auth != null;
-      allow create, update, delete: if laAdmin();
+      allow read: if laAdmin() || (request.auth != null && (resource.data.gv == '' || resource.data.gv == request.auth.uid
+        || resource.data.gv == get(/databases/$(db)/documents/users/$(request.auth.uid)).data.get('gv', '')));
+      allow create: if laAdmin() || (laGV() && request.resource.data.gv == request.auth.uid && request.resource.data.nguoi == request.auth.uid
+        && request.resource.data.keys().hasOnly(['ten', 'k', 's', 'rieng', 'lop', 'ma', 'gv', 'dan', 'han', 'tao', 'nguoi'])
+        && request.resource.data.ten is string && request.resource.data.ten.size() <= 80 && request.resource.data.k is string && request.resource.data.k.size() <= 40 && request.resource.data.dan is string && request.resource.data.dan.size() <= 200
+        && request.resource.data.lop is string && request.resource.data.lop.size() <= 20 && request.resource.data.s is number && request.resource.data.han is number && request.resource.data.tao is number
+        && (request.resource.data.ma == '' || get(/databases/$(db)/documents/lop/$(request.resource.data.ma)).data.gv == request.auth.uid));
+      allow update: if laAdmin() || (laGV() && resource.data.gv == request.auth.uid && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['han', 'lai']) && request.resource.data.han is number);
+      allow delete: if laAdmin() || toi(resource.data.gv);
       match /nop/{u} {
-        allow read, delete: if toi(u) || laAdmin();
-        allow create: if toi(u) && exists(/databases/$(db)/documents/giao/$(g))
+        allow read, delete: if toi(u) || laAdmin() || (laGV() && get(/databases/$(db)/documents/giao/$(g)).data.gv == request.auth.uid);
+        allow create: if toi(u) && get(/databases/$(db)/documents/giao/$(g)).data.gv in ['', get(/databases/$(db)/documents/users/$(u)).data.get('gv', '')]
           && request.resource.data.keys().hasOnly(['ten', 'lop', 'd', 'dg', 'n', 'tg', 't', 'sai', 'luc'])
           && request.resource.data.luc == request.time
           && request.resource.data.d is number && request.resource.data.d >= 0 && request.resource.data.d <= 10
