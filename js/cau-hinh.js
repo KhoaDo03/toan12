@@ -9,9 +9,17 @@ const VIDEO_BAI = {                 // bài học -> các video
 };
 const VIDEO_TEN = { 0: 'Tổng hợp Nguyên hàm – Tích phân', 1: 'Nguyên hàm', 2: 'Tích phân: bài tập cơ bản', 3: 'Tích phân: bài tập thực tế', 4: 'Diện tích và thể tích', 5: 'Phương trình mặt phẳng', 6: 'Phương trình đường thẳng', 7: 'Phương trình mặt cầu', 8: 'Giảng kỹ: Nguyên hàm hàm lũy thừa', 9: 'Giảng kỹ: Cách tính tích phân', 10: 'Giảng kỹ: Diện tích hình phẳng', 11: 'Giảng kỹ: Viết phương trình mặt phẳng', 12: 'Giảng kỹ: Viết phương trình đường thẳng', 13: 'Giảng kỹ: Phương trình mặt cầu',
   14: 'Giảng kỹ: Đơn điệu và cực trị', 15: 'Giảng kỹ: Giá trị lớn nhất, nhỏ nhất', 16: 'Giảng kỹ: Đường tiệm cận', 17: 'Giảng kỹ: Khảo sát và vẽ đồ thị', 18: 'Giảng kỹ: Đạo hàm trong thực tế', 19: 'Giảng kỹ: Vectơ trong không gian', 20: 'Giảng kỹ: Hệ trục tọa độ Oxyz', 21: 'Giảng kỹ: Tính toán với tọa độ', 22: 'Giảng kỹ: Khoảng biến thiên, tứ phân vị', 23: 'Giảng kỹ: Phương sai, độ lệch chuẩn', 24: 'Giảng kỹ: Góc trong không gian', 25: 'Giảng kỹ: Xác suất có điều kiện', 26: 'Giảng kỹ: Xác suất toàn phần và Bayes' };
-// Video ngắn chữa một dạng khó: video -> các dạng câu hỏi (mã dạng trong js/cau). Đang soạn lại, chưa có video nào.
-const VIDEO_DANG = {};
-// Mỗi video thêm vào VIDEO_BAI của bài và VIDEO_TEN ở trên.
+// Video ngắn 2-3 phút chữa một dạng hay gặp: video -> các dạng câu hỏi (mã dạng trong js/cau). Bài k có video 26 + k, xếp trước video dài.
+const VIDEO_DANG = { 27: ['b1c'], 28: ['w2a'], 29: ['n3a'], 30: ['w4c'], 31: ['t5a'], 32: ['w6a'], 33: ['n7a'], 34: ['t8c'], 35: ['n9a'], 36: ['n10a'], 37: ['n11a'], 38: ['w12b'], 39: ['w13a'], 40: ['w14b'], 41: ['t15c'], 42: ['w16b'], 43: ['t17c'], 44: ['n18a'], 45: ['w19b', 'e19e'] };
+Object.assign(VIDEO_TEN, { 27: 'Đếm điểm cực trị khi biết đạo hàm', 28: 'Giá trị lớn nhất trong bài thực tế', 29: 'Đếm tiệm cận: coi chừng bẫy', 30: 'Hàm bậc hai trên bậc nhất', 31: 'Bán giá nào thì thu nhiều tiền nhất?', 32: 'Ba lực cùng kéo một vật', 33: 'Điểm trên trục cách đều hai điểm', 34: 'Diện tích tam giác trong không gian', 35: 'Tìm số bị mờ trong bảng', 36: 'Tìm số thiếu rồi tính phương sai', 37: 'Hàm số có hai công thức', 38: 'Tàu chạy ba giai đoạn', 39: 'Cái ly này chứa bao nhiêu nước?', 40: 'Viết mặt phẳng qua hai điểm', 41: 'Tìm hình chiếu của một điểm', 42: 'Bay lên nghiêng bao nhiêu độ?', 43: 'Đứng đây có bắt được sóng không?', 44: 'Biết lần sau, đoán lần trước', 45: 'Con thỏ này ở chuồng nào ra?' });
+for (const v in VIDEO_DANG) VIDEO_BAI[v - 26].unshift(+v);
+// Video hiểu nhanh lý thuyết: bài k có video 51 + k, xếp đầu tiên
+Object.assign(VIDEO_TEN, { 52: 'Hàm số lên dốc, xuống dốc', 53: 'Cao nhất và thấp nhất', 54: 'Đường mà đồ thị không bao giờ chạm', 55: 'Đọc và vẽ đồ thị', 56: 'Đưa chuyện đời thường về hàm số', 57: 'Mũi tên bay trong không gian', 58: 'Đặt địa chỉ cho mỗi điểm', 59: 'Tính toán bằng ba con số', 60: 'Số liệu trải rộng tới đâu?', 61: 'Đo xem các số cách xa nhau cỡ nào', 62: 'Đi ngược lại đạo hàm', 63: 'Tích phân là cộng dồn', 64: 'Tính diện tích hình cong', 65: 'Viết phương trình cho một mặt phẳng', 66: 'Đường thẳng là một chuyến đi', 67: 'Đo góc bằng hai mũi tên', 68: 'Quả bóng trong tọa độ', 69: 'Khi đã biết thêm một điều', 70: 'Vẽ cây rồi tính' });
+for (let b = 1; b <= 19; b++) VIDEO_BAI[b].unshift(51 + b);
+// Video chữa đề: mã đề -> các phần
+const VIDEO_DE = { 'tt-1': [71, 72, 73] };
+Object.assign(VIDEO_TEN, { 71: 'Phần I, câu 1 đến 12', 72: 'Phần II, câu 13 đến 16', 73: 'Phần III, câu 17 đến 22' });
+const videoDe = (k, s, cu) => cu ? [] : (VIDEO_DE[`${k}-${s}`] || []).filter(v => MUCLUC[v]);
 const videoCua = id => +Object.keys(VIDEO_DANG).find(v => MUCLUC[v] && VIDEO_DANG[v].includes(id)) || 0;
 // ===== TÀI KHOẢN: dán cấu hình Firebase vào đây (các giá trị này được phép công khai, quyền do luật Firestore giữ) =====
 const FIREBASE = { apiKey: 'AIzaSyCqGTrlq7BE5bs4bWeu-4Dog_7srr9fMyE', authDomain: 'toan12-4b20e.firebaseapp.com', projectId: 'toan12-4b20e', appId: '1:317856439813:web:33f2afa3196a47bfb6866c' };

@@ -53,25 +53,25 @@ dang: [
 loi: ['Dùng cos cho góc giữa đường và mặt.', 'Bấm máy đang để đơn vị radian.', 'Ra góc tù mà không nhận ra là quên trị tuyệt đối.'],
 ct: [['Hai đường thẳng', T`\cos=\frac{|\vec u_1\cdot\vec u_2|}{|\vec u_1||\vec u_2|}`], ['Đường và mặt', T`\sin=\frac{|\vec u\cdot\vec n|}{|\vec u||\vec n|}`], ['Hai mặt phẳng', T`\cos=\frac{|\vec n_1\cdot\vec n_2|}{|\vec n_1||\vec n_2|}`]] };
 
-BAI[17] = { t: 'Phương trình mặt cầu', mt: ['Đọc tâm, bán kính', 'Viết phương trình mặt cầu', 'Xét vị trí với điểm, mặt phẳng'],
+BAI[17] = { t: 'Phương trình mặt cầu', mt: ['Đọc tâm, bán kính', 'Viết phương trình mặt cầu', 'Xét điểm nằm trong hay ngoài mặt cầu'],
 lt: [
 ['Dạng tâm – bán kính', T`Mặt cầu tâm $I(a;b;c)$, bán kính $R$: $$(x-a)^2+(y-b)^2+(z-c)^2=R^2$$ Số trong ngoặc **đổi dấu** mới ra tọa độ tâm. Vế phải là $R^2$, phải lấy căn.`],
 ['Dạng khai triển', T`$x^2+y^2+z^2-2ax-2by-2cz+d=0$ là mặt cầu khi $a^2+b^2+c^2-d>0$. Khi đó tâm $I(a;b;c)$ và $R=\sqrt{a^2+b^2+c^2-d}$.
 
 Cách nhanh: lấy hệ số của $x,y,z$ **chia đôi, đổi dấu**.`],
-['Mặt cầu và mặt phẳng', T`Đặt $h=d(I,(P))$:
-- $h>R$: không có điểm chung.
-- $h=R$: **tiếp xúc** tại hình chiếu của $I$ lên $(P)$.
-- $h<R$: cắt theo đường tròn bán kính $r=\sqrt{R^2-h^2}$.
+['Điểm nằm trong, trên hay ngoài mặt cầu', T`So sánh khoảng cách $IM$ với bán kính $R$:
+- $IM<R$: $M$ nằm **trong** mặt cầu.
+- $IM=R$: $M$ nằm **trên** mặt cầu.
+- $IM>R$: $M$ nằm **ngoài** mặt cầu.
 
-Với điểm $M$: so sánh $IM$ với $R$ để biết $M$ nằm ngoài, trên hay trong mặt cầu.` + `<svg class="dt" viewBox="0 0 300 210" role="img" aria-label="Mặt phẳng cắt mặt cầu theo đường tròn bán kính r"><circle class="canh" cx="150" cy="100" r="85"/><ellipse class="to" cx="150" cy="142" rx="74" ry="16"/><ellipse class="canh" cx="150" cy="142" rx="74" ry="16"/><path class="do" d="M150 100V142"/><path class="canh" d="M150 142H224L150 100"/><circle class="cham" cx="150" cy="100" r="4"/><text x="138" y="96">I</text><text x="138" y="126">h</text><text x="196" y="114">R</text><text x="186" y="138">r</text></svg>`]],
+Dùng cho bài toán vùng phủ sóng: trạm phát đặt tại $I$, phủ sóng trong bán kính $R$. Người ở trong mặt cầu thì có sóng.`]],
 vd: [{ d: T`Viết phương trình mặt cầu đường kính $AB$ với $A(1;0;4)$, $B(5;2;0)$.`, g: [T`Tâm là trung điểm: $I(3;1;2)$.`, T`$R^2=IA^2=(-2)^2+(-1)^2+2^2=9$.`], k: T`$(x-3)^2+(y-1)^2+(z-2)^2=9$` }],
 dang: [
 { t: 'Đọc tâm và bán kính', id: 'd17c', nb: 'Cho sẵn phương trình.', c: ['Dạng ngoặc: đổi dấu, lấy căn vế phải.', 'Dạng khai triển: chia đôi, đổi dấu, dùng công thức R.'], d: T`$x^2+y^2+z^2-6x+4y+4=0$. Tìm $I$, $R$.`, g: [T`$I(3;-2;0)$, $R=\sqrt{9+4+0-4}$.`], k: T`$I(3;-2;0)$, $R=3$` },
-{ t: 'Viết phương trình mặt cầu', id: 'd17b', nb: 'Biết tâm và điểm, đường kính, hoặc tiếp xúc mặt phẳng.', c: [T`Tâm và điểm $A$: $R=IA$.`, T`Đường kính $AB$: tâm là trung điểm.`, T`Tiếp xúc $(P)$: $R=d(I,(P))$.`], d: T`Tâm $I(1;1;0)$, tiếp xúc $(P):2x+y+2z+6=0$.`, g: [T`$R=\frac{|2+1+0+6|}{3}=3$.`], k: T`$(x-1)^2+(y-1)^2+z^2=9$` },
-{ t: 'Đường tròn giao tuyến', id: 'd17f', nb: 'Mặt phẳng cắt mặt cầu, hỏi bán kính r.', c: [T`Tính $h=d(I,(P))$.`, T`$r=\sqrt{R^2-h^2}$.`], d: T`Mặt cầu $R=5$, mặt phẳng cách tâm $3$. Tính $r$.`, g: [T`$\sqrt{25-9}$.`], k: T`$4$` }],
+{ t: 'Viết phương trình mặt cầu', id: 'd17b', nb: 'Biết tâm và một điểm, hoặc biết đường kính.', c: [T`Tâm và điểm $A$: $R=IA$.`, T`Đường kính $AB$: tâm là trung điểm, $R=\frac{AB}{2}$.`], d: T`Tâm $I(2;0;-1)$, đi qua $A(4;1;1)$.`, g: [T`$R=IA=\sqrt{4+1+4}=3$.`], k: T`$(x-2)^2+y^2+(z+1)^2=9$` },
+{ t: 'Vùng phủ sóng', id: 't17c', nb: 'Trạm phát ở tâm, hỏi một điểm có sóng không, phải đi thêm bao xa.', c: [T`Tính $IM$.`, T`So với $R$. Ở ngoài thì phải đi ít nhất $IM-R$.`], d: T`Trạm $I(2;1;3)$ phủ sóng $5$ km. Người ở $N(8;3;6)$ phải đi ít nhất bao xa để có sóng?`, g: [T`$IN=\sqrt{36+4+9}=7>5$ nên chưa có sóng.`, T`Đi thẳng về phía trạm: $7-5=2$.`], k: T`$2$ km` }],
 loi: [T`$(x+5)^2$ mà lấy hoành độ tâm là $5$. Đúng là $-5$.`, T`Lấy luôn vế phải làm bán kính.`, T`Đường kính $AB$ mà lấy $R=AB$.`],
-ct: [['Mặt cầu', T`(x-a)^2+(y-b)^2+(z-c)^2=R^2`], ['Bán kính dạng khai triển', T`R=\sqrt{a^2+b^2+c^2-d}`], ['Đường tròn giao tuyến', T`r=\sqrt{R^2-h^2}`]] };
+ct: [['Mặt cầu', T`(x-a)^2+(y-b)^2+(z-c)^2=R^2`], ['Bán kính dạng khai triển', T`R=\sqrt{a^2+b^2+c^2-d}`]] };
 
 BAI[18] = { t: 'Xác suất có điều kiện', mt: ['Tính xác suất khi đã biết thêm thông tin', 'Dùng công thức nhân, xét tính độc lập'],
 lt: [

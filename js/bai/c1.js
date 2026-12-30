@@ -78,7 +78,7 @@ dang: [
 { t: 'Nhận dạng hàm số từ đồ thị', id: 'b4a', nb: 'Đề cho hình, bốn đáp án là bốn công thức.', c: ['Nhìn hình dáng để chọn loại hàm.', T`Nhìn nhánh phải để biết dấu của $a$.`, T`Nhìn giao với $Oy$ để biết hệ số tự do. Cần thì thử thêm một điểm.`], d: T`Đồ thị có hai tiệm cận $x=-1$, $y=2$ và đi qua $(0;1)$. Hàm số là $y=\frac{2x+1}{x+1}$ hay $y=\frac{2x-1}{x+1}$?`, g: [T`Cả hai có đúng hai tiệm cận. Thay $x=0$: hàm thứ nhất cho $1$, hàm thứ hai cho $-1$.`], k: T`$y=\frac{2x+1}{x+1}$` },
 { t: 'Đếm nghiệm của f(x) = m', id: 'b4c', nb: T`Đề cho đồ thị hoặc bảng biến thiên, hỏi số nghiệm.`, c: [T`Số nghiệm bằng số giao điểm của đồ thị với đường ngang $y=m$.`, T`So sánh $m$ với giá trị cực đại, cực tiểu.`], d: T`Tìm $m$ để $x^3-3x^2+2=m$ có ba nghiệm phân biệt.`, g: [T`Giá trị cực đại $2$, cực tiểu $-2$ (ví dụ trên).`], k: T`$-2<m<2$` },
 { t: 'Tìm tâm đối xứng', id: 'b4b', nb: 'Hỏi tâm đối xứng của đồ thị.', c: [T`Hàm bậc ba: giải $y''=0$.`, 'Hàm phân thức: lấy giao hai tiệm cận.'], d: T`Tìm tâm đối xứng của $y=x^3+6x^2-1$.`, g: [T`$y''=6x+12=0\Leftrightarrow x=-2$, $y(-2)=15$.`], k: T`$I(-2;15)$` }],
-loi: ['Vẽ đồ thị phân thức cắt qua tiệm cận đứng.', T`Khi $m$ bằng đúng giá trị cực trị thì phương trình bậc ba có **hai** nghiệm, không phải ba.`],
+loi: ['Vẽ đồ thị phân thức cắt qua tiệm cận đứng.', 'Vẽ chỗ cực trị nhọn. Đồ thị phải cong tròn ở đó.', 'Quên ghi số trên hai trục.'],
 ct: [['Hoành độ tâm đối xứng hàm bậc ba', T`x=-\frac{b}{3a}`]] };
 
 BAI[5] = { t: 'Ứng dụng đạo hàm để giải quyết vấn đề thực tiễn', mt: ['Hiểu đạo hàm là tốc độ thay đổi', 'Lập hàm số cho bài toán tối ưu và tìm phương án tốt nhất'],
