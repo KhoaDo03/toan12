@@ -187,3 +187,6 @@ input,select{border-width:2px;border-radius:14px;min-height:48px;background:var(
 @media(max-width:560px){.gy.cd{padding:14px 14px 16px}.gy.cd[open]{height:calc(100dvh - 24px)}.cd-muc{grid-template-columns:1fr 1fr}.cd-nut{padding:11px 11px 11px 14px;gap:10px}.cd-nut i{padding:7px 11px;font-size:15px}.cd-luoi{gap:8px}.ql{margin-right:-16px}}
 .nut.do{background:#c01c38;border-color:#8c1026;border-width:0 0 4px;color:#fff}.nut.do:hover{background:#d2284a}
 .tk-hoi{display:grid;gap:12px;margin-top:18px}.tk-hoi .nut:first-child{background:#2f5bff;color:#fff;border-color:#2447c7}.tk-hoi .nut:last-child{background:#7a45f5;color:#fff;border-color:#5b2fc4}
+/* thanh phần của bài luôn hiện khi kéo xuống */
+.khoi>.tab{position:sticky;top:74px;z-index:7;box-shadow:0 4px 0 var(--ke),0 10px 24px #0b103026,0 -12px 0 var(--trang)}.khoi:has(>.tab) .ben{top:158px}html:has(.khoi>.tab){scroll-padding-top:156px}.khoi>.tab~* #bt{scroll-margin-top:4px}
+@media(max-width:820px){.khoi>.tab{top:62px}html:has(.khoi>.tab){scroll-padding-top:132px}}
