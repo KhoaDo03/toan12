@@ -236,3 +236,9 @@ body[data-mon=van] .dau nav a[aria-current]{color:light-dark(#b01c52,#ff9dbf);ba
 @media print{.thanh-mon,.cong-cd{display:none}}
 @media(max-width:820px){.vv-loc{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding:2px 16px 6px;scrollbar-width:none}.vv-loc button{flex:none}}
 .vv-the.ngang img{object-fit:contain;background:#fbf7ee}
+
+/* Trang Văn: video, kiến thức, bài mẫu */
+.van-muc{margin-bottom:42px}.van-tieu{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;margin-bottom:16px}.van-tieu h2{margin:0}.van-cd{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:12px;margin-bottom:22px}.van-cd a{background:var(--the);color:var(--chu);text-decoration:none;border-radius:16px;padding:13px 16px;box-shadow:0 4px 0 var(--ke)}.van-cd a:hover b{text-decoration:underline}.van-cd b,.van-cd small{display:block}.van-cd small{color:var(--mo);font-size:14.5px}
+.van-kt{min-height:0;align-content:start}.van-kt small{grid-column:2;color:var(--mo);font-size:15px;line-height:1.45}.van-hai{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:20px;align-items:start}.van-hai .phan{margin:0 0 8px}.van-hai .ds small:empty{display:none}
+.van-doc .van-mau{margin-bottom:18px}.van-doc .van-mau p{font-size:1.06em;line-height:1.95}.van-mo #van-bt .cau{box-shadow:none;border:2px solid var(--ke)}
+@media(max-width:820px){.van-cd{display:flex;overflow-x:auto;margin-inline:-16px;padding:2px 16px 8px;scrollbar-width:none}.van-cd a{flex:none;padding:10px 15px}.van-cd small{display:none}}
