@@ -205,3 +205,7 @@ input,select{border-width:2px;border-radius:14px;min-height:48px;background:var(
 
 /* Công thức ghi trước khi thay số */
 .ctg{border:2px solid var(--ke);border-left:8px solid #2f6fed;border-radius:12px;padding:10px 16px;margin:12px 0;background:var(--the);overflow-x:auto}.ctg>b{color:light-dark(#1f55c4,#9dbdff)}.ctg p{margin:6px 0!important;line-height:1.9}
+
+/* VIP */
+.nhan.vip{background:#ffd23f;color:#3a2a00}.vip-the{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;margin:28px 0 0;padding:18px 22px;border-radius:20px;background:#ffd23f;color:#2b2000;text-decoration:none}.vip-the b{font-size:18px}.vip-the:hover b{text-decoration:underline}.vip-tin{white-space:pre-wrap;font:inherit;background:var(--giay);border:2px solid var(--ke);border-radius:12px;padding:12px 16px;margin:12px 0}.vip-zl{margin:6px 0 22px;display:inline-flex}.qt-vip{display:inline-flex;align-items:center;gap:8px;min-height:44px}.vip-chan{margin-right:8px}
+@media print{.vip-the{display:none}}

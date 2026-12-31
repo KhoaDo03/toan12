@@ -21,6 +21,8 @@ const VIDEO_DE = { 'tt-1': [71, 72, 73] };
 Object.assign(VIDEO_TEN, { 71: 'Phần I, câu 1 đến 12', 72: 'Phần II, câu 13 đến 16', 73: 'Phần III, câu 17 đến 22' });
 const videoDe = (k, s, cu) => cu ? [] : (VIDEO_DE[`${k}-${s}`] || []).filter(v => MUCLUC[v]);
 const videoCua = id => +Object.keys(VIDEO_DANG).find(v => MUCLUC[v] && VIDEO_DANG[v].includes(id)) || 0;
+// ===== ZALO nhận tin mua VIP, học thêm: ghi số điện thoại vào đây, để trống thì trang VIP tự ẩn =====
+const ZALO = '0968933815';
 // ===== TÀI KHOẢN: dán cấu hình Firebase vào đây (các giá trị này được phép công khai, quyền do luật Firestore giữ) =====
 const FIREBASE = { apiKey: 'AIzaSyCqGTrlq7BE5bs4bWeu-4Dog_7srr9fMyE', authDomain: 'toan12-4b20e.firebaseapp.com', projectId: 'toan12-4b20e', appId: '1:317856439813:web:33f2afa3196a47bfb6866c' };
 

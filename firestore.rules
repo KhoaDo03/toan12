@@ -52,6 +52,14 @@ service cloud.firestore {
       allow list, create, update: if laAdmin();
       allow delete: if dangXoa(u) || laAdmin();
     }
+    // VIP: chỉ admin mở, gia hạn, bỏ. den là hạn dùng (mili giây), 0 là không giới hạn. Chủ tài khoản chỉ xem được của mình
+    match /vip/{u} {
+      allow get: if toi(u) || laAdmin();
+      allow list: if laAdmin();
+      allow create, update: if laAdmin() && request.resource.data.keys().hasOnly(['ten', 'den', 't'])
+        && request.resource.data.ten is string && request.resource.data.ten.size() <= 40 && request.resource.data.den is number && request.resource.data.t is number;
+      allow delete: if dangXoa(u) || laAdmin();
+    }
     // Lớp: mã lớp là tên document. Biết mã thì xem được tên lớp, không liệt kê được lớp của người khác
     match /lop/{m} {
       allow get: if request.auth != null;
