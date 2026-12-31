@@ -1,6 +1,6 @@
 // Mở web trên máy này: node may-chu.js rồi vào http://localhost:5212/web-toan-12/ (tua video được)
 const http = require('http'), fs = require('fs'), path = require('path'), G = path.join(__dirname, '..');
-const K = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.mp4': 'video/mp4' };
+const K = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.mp4': 'video/mp4', '.svg': 'image/svg+xml', '.jpg': 'image/jpeg' };
 http.createServer((q, s) => {
   let u; try { u = decodeURIComponent(q.url.split('?')[0]); } catch { s.writeHead(400); return s.end(); } if (u === '/') { s.writeHead(302, { Location: '/web-toan-12/' }); return s.end(); }
   if (u.endsWith('/')) u += 'index.html'; const f = path.normalize(path.join(G, u)), k = K[path.extname(f)];

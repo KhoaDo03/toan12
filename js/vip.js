@@ -9,7 +9,7 @@ const VIP = (() => {
   const trang = () => {
     document.title = 'VIP và học thêm'; const U = TK.U, v = TK.vip, ten = TK.ho?.ten || U?.ten || '', khung = h => { $('#app').innerHTML = `<div class="khoi"><div class="hep">${h}</div></div>`; };
     if (!co) return khung('<h1>VIP và học thêm</h1><p class="trong">Phần này đang được chuẩn bị.</p>');
-    const tin = U ? `Chào thầy cô, em muốn mua VIP trên web Toán 12.\nTên: ${ten}\nMã tài khoản: ${ma(U.uid)}` : '';
+    const tin = U ? `Chào thầy cô, em muốn mua VIP trên web toanvan27.\nTên: ${ten}\nMã tài khoản: ${ma(U.uid)}` : '';
     khung(`<h1>VIP và học thêm</h1>${con(v) ? `<p class="trong"><b>Tài khoản của em đang là VIP</b>, ${han(v)}.</p>` : v ? `<p class="trong">VIP của em ${han(v)}. Nhắn Zalo để gia hạn.</p>` : ''}<p>Muốn mua VIP, hoặc học thêm online hay offline, em nhắn Zalo. Giá và cách chuyển khoản sẽ được trả lời ở đó.</p><a class="nut chinh vip-zl" href="${link}" target="_blank" rel="noopener">Nhắn Zalo ${so.replace(/(\d{4})(\d{3})(\d+)/, '$1 $2 $3')}</a>
     <section class="phan hopt"><h2>Mua VIP thế nào?</h2>${U ? `<ol><li>Chép tin nhắn mẫu dưới đây, để thầy cô biết mở cho tài khoản nào.</li><li>Gửi qua Zalo rồi làm theo hướng dẫn.</li><li>Khi được báo đã mở, tải lại trang này là thấy.</li></ol><pre class="vip-tin" id="vip-tin">${esc(tin)}</pre><button class="nut" id="vip-chep">Chép tin nhắn</button> <span id="vip-bao" role="status"></span>` : TK.xong || !FIREBASE.apiKey ? '<p>VIP gắn với tài khoản, nên em đăng nhập trước đã. Chỉ hỏi về học thêm thì nhắn Zalo luôn được.</p><a class="nut" href="#/tai-khoan">Đăng nhập</a> <a class="nut" href="#/dang-ky">Đăng ký</a>' : '<p>Đang xem tài khoản…</p>'}</section>`);
     if ($('#vip-chep')) $('#vip-chep').onclick = async () => { try { await navigator.clipboard.writeText(tin); $('#vip-bao').textContent = 'Đã chép. Mở Zalo rồi dán vào.'; } catch { getSelection().selectAllChildren($('#vip-tin')); $('#vip-bao').textContent = 'Chưa chép được, em giữ vào ô tin nhắn để chép.'; } };
@@ -23,5 +23,5 @@ const VIP = (() => {
     if (b) b.onclick = () => { if (!b.dataset.ok) { b.dataset.ok = 1; return b.textContent = 'Bỏ VIP: bấm lần nữa'; } lam(b, async () => { await TK.may.datVip(x.uid, null); x.vip = null; })(); };
   };
   if (co) $('.chan')?.insertAdjacentHTML('afterbegin', '<a class="nut gy-chan vip-chan" href="#/vip">VIP và học thêm</a> ');
-  return { trang, the, oQT, ganQT, con, han, ma, co, tinhHan };
+  return { trang, the, link, oQT, ganQT, con, han, ma, co, tinhHan };
 })();

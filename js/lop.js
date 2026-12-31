@@ -44,7 +44,7 @@ const LOP = (() => {
     };
     document.querySelectorAll('.lop-the').forEach(o => {
       const l = L.find(x => x.ma === o.dataset.m), nut = v => o.querySelector(`[data-v="${v}"]`), hs = () => DS.filter(x => x.ma === l.ma).map(x => x.uid), lam = f => async e => { e.target.disabled = true; try { await f(); trang(); } catch (x) { console.warn(x); e.target.disabled = false; e.target.textContent = 'Chưa làm được, thử lại'; } };
-      nut('chep').onclick = async e => { const t = `Mời em vào lớp ${l.ten} trên web Toán 12.\nBấm link này: ${link(l.ma)}\nHoặc vào web, mục Tài khoản, nhập mã lớp: ${l.ma}`; try { await navigator.clipboard.writeText(t); e.target.textContent = 'Đã chép'; } catch { prompt('Chép lời mời này', t); } };
+      nut('chep').onclick = async e => { const t = `Mời em vào lớp ${l.ten} trên web toanvan27.\nBấm link này: ${link(l.ma)}\nHoặc vào web, mục Tài khoản, nhập mã lớp: ${l.ma}`; try { await navigator.clipboard.writeText(t); e.target.textContent = 'Đã chép'; } catch { prompt('Chép lời mời này', t); } };
       nut('xem').onclick = () => { TK.locMa(l.ma); location.hash = '#/quan-tri'; }; nut('giao').onclick = () => { GIAO.chonLop(l.ma); location.hash = '#/giao-bai'; };
       nut('ten').onclick = lam(async () => { const t = o.querySelector('input').value.trim().slice(0, 20); if (!t || t === l.ten) return; await TK.may.lopSua(l.ma, { ten: t }); await TK.may.xepLop(hs(), { lop: t }); }); nut('khoa').onclick = lam(() => TK.may.lopSua(l.ma, { khoa: !l.khoa }));
       hai(nut('xoa'), async () => { await TK.may.xepLop(hs(), { gv: '', ma: '' }); await TK.may.lopXoa(l.ma); trang(); }, 'Bấm lần nữa để xóa lớp');

@@ -1,0 +1,35 @@
+// Trang cách dùng web: việc muốn làm, trục trặc hay gặp, và chỗ hỏi khi vẫn kẹt
+const CACHDUNG = (() => {
+  const $ = s => document.querySelector(s);
+  const VIEC = [
+    ['Học một bài Toán', 'Bấm <a href="#/toan">Toán 12</a>, chọn bài. Trong bài có năm phần, đi từ trái sang phải: Lý thuyết, Ví dụ, Dạng bài, Video, Bài tập. Mệt thì xem video trước cũng được.'],
+    ['Học viết văn nghị luận', 'Bấm <a href="#/van">Văn 9</a>, học 8 bài cách làm trước. Sau đó mở <a href="#/van/de">Đề, bài mẫu</a>, tự viết vào ô rồi mới mở dàn ý và bài mẫu để so.'],
+    ['Xem video', 'Toán: mở bài rồi bấm phần Video. Văn: vào <a href="#/van/video">Video</a>, chọn chủ đề như mở bài, dẫn chứng, sửa lỗi câu.'],
+    ['Làm đề thi thử Toán', 'Vào <a href="#/thi">Thi thử</a>, chọn kỳ, chương hoặc bài. Bấm Bắt đầu là đồng hồ chạy. Nộp xong sẽ thấy điểm và lời giải, có công thức ghi trước.'],
+    ['Thi đấu với bạn', 'Vào <a href="#/phong">Thi đấu</a>, tạo phòng rồi gửi mã 6 ký tự cho bạn. Bạn nhập mã là vào chung.'],
+    ['Không biết hôm nay học gì', 'Mở <a href="#/hom-nay">Hôm nay ôn gì</a>. Web chọn sẵn 10 câu Toán từ những chỗ em hay sai.'],
+    ['Xem lại câu làm sai', 'Vào <a href="#/cua-em">Của em</a> để xem dạng hay sai và sổ câu sai. Bài thi cũ nằm trong <a href="#/lich-su">Lịch sử làm bài</a>.'],
+    ['Nhận bài thầy cô giao', '<a href="#/tai-khoan">Đăng nhập</a>, nhập mã lớp 6 ký tự thầy cô cho. Bài được giao hiện ở <a href="#/bai-giao">Bài được giao</a> và ở trang đầu.'],
+    ['Mua VIP hoặc học thêm', 'Vào <a href="#/vip">VIP và học thêm</a>, bấm nút nhắn Zalo.'],
+  ];
+  const KET = [
+    ['Quên mật khẩu', 'Nếu em đăng nhập bằng Google thì bấm lại nút Google là vào được. Tài khoản tự đặt tên thì không lấy lại được mật khẩu, em tạo tài khoản mới nhé. Lần sau dùng Google cho đỡ quên.'],
+    ['Bấm đăng nhập Google mà không được', 'Thường do em mở web từ trong Zalo, Facebook hoặc TikTok. Bấm dấu ba chấm ở góc màn hình, chọn mở bằng trình duyệt, rồi đăng nhập lại.'],
+    ['Mất kết quả đã làm', 'Chưa đăng nhập thì kết quả chỉ nằm trên đúng máy và trình duyệt đó. Hãy mở lại máy cũ, đăng nhập, rồi vào <a href="#/tai-khoan">Tài khoản</a> bấm “Đưa vào tài khoản của em”. Riêng bài viết và kết quả môn Văn hiện chỉ lưu trên máy, chưa theo sang máy khác.'],
+    ['Video không chạy hoặc giật', 'Kiểm tra mạng, tải lại trang, rồi bấm phát lần nữa. Không có tiếng thì xem điện thoại có đang để im lặng không. Vẫn không được thì thử mở bằng Chrome.'],
+    ['Công thức hiện ra chữ lạ, có dấu gạch chéo', 'Phần vẽ công thức chưa tải xong vì mạng yếu. Tải lại trang là hết.'],
+    ['Nhập đáp số đúng mà bị chấm sai', 'Số thập phân viết 2,5 hoặc 2.5. Số âm viết −3. Phân số viết 3/4. Không ghi thêm đơn vị như cm hay kg, và nhớ làm tròn đúng như đề yêu cầu. Vẫn thấy sai thì bấm “Báo lỗi câu này” ở câu đó.'],
+    ['Đang thi mà lỡ đóng trang', 'Mở lại web, vào <a href="#/thi">Thi thử</a> và bấm Làm tiếp. Đồng hồ vẫn chạy trong lúc em ra ngoài, nên quay lại sớm nhé.'],
+    ['Không thấy bài thầy cô giao', 'Xem đã đăng nhập chưa, đã nhập mã lớp chưa. Có rồi mà vẫn không thấy thì hỏi lại thầy cô xem bài giao cho lớp nào.'],
+    ['Chữ nhỏ quá hoặc bị tràn', 'Trên máy tính giữ Ctrl rồi bấm dấu +. Trên điện thoại thì chụm hai ngón để phóng to. Bảng hoặc công thức dài thì vuốt ngang ngay trên nó.'],
+    ['Muốn mở web nhanh như một ứng dụng', 'Android: mở bằng Chrome, bấm dấu ba chấm, chọn Thêm vào màn hình chính. iPhone: mở bằng Safari, bấm nút chia sẻ, chọn Thêm vào MH chính.'],
+  ];
+  const muc = L => L.map(([t, n]) => `<details class="cd-o"><summary>${t}</summary><p>${n}</p></details>`).join('');
+  const trang = () => {
+    document.title = 'Cách dùng web'; $('#app').innerHTML = `<div class="khoi"><div class="hep"><h1>Cách dùng web</h1><p>Bấm vào việc em cần. Đang ở trang nào mà chưa hiểu, bấm nút dấu hỏi trên đầu trang để web chỉ từng chỗ của trang đó.</p>
+    <section class="phan hopt"><h2>Bắt đầu trong ba bước</h2><ol><li>Chọn môn ở thanh trên cùng: Toán 12 hoặc Văn 9.</li><li>Mở bài đầu tiên, đọc hết một phần rồi làm vài câu ngay.</li><li>Mỗi ngày quay lại khoảng 20 phút. Học đều thì nhớ lâu hơn học dồn.</li></ol><p>Không cần đăng nhập vẫn học được mọi phần đang mở.</p></section>
+    <h2>Em muốn…</h2><div class="cd-ds">${muc(VIEC)}</div><h2>Gặp trục trặc</h2><div class="cd-ds">${muc(KET)}</div>
+    <section class="phan hopt"><h2>Vẫn chưa làm được?</h2><p>Nói rõ em đang ở trang nào, bấm gì và thấy gì thì sẽ được giúp nhanh hơn.</p><p class="hang">${VIP.co ? `<a class="nut chinh" href="${VIP.link}" target="_blank" rel="noopener">Nhắn Zalo</a>` : ''}<button class="nut" data-gy="">Gửi góp ý</button></p></section></div></div>`;
+  };
+  return { trang };
+})();
