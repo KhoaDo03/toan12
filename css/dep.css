@@ -287,3 +287,5 @@ body[data-mon=toan] .van-lop a[aria-current]{background:#2a55f0;border-color:#2a
 .bang-so{border-collapse:collapse;margin:10px 0;font-variant-numeric:tabular-nums}
 .bang-so th,.bang-so td{border:1px solid var(--ke);padding:8px 14px;text-align:center;white-space:nowrap}
 .bang-so th{text-align:left;font-weight:600;background:color-mix(in oklab,var(--c) 10%,var(--the))}
+
+.chan a{color:inherit}

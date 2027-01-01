@@ -13,3 +13,9 @@ SỬA NỘI DUNG
 - Lý thuyết, ví dụ, dạng bài: js/bai/     (công thức viết giữa hai dấu $)
 - Câu hỏi tự đổi số: js/cau/              (sửa xong chạy: node kiem-tra/kt.js)
 - Phạm vi, số câu, thời gian đề thi: DE trong js/cau-hinh.js
+
+TRANG RIÊNG TỪNG BÀI CHO GOOGLE
+- Các thư mục toan-9 ... toan-12, van-6 ... van-9 và tệp sitemap.xml do máy tạo, đừng sửa tay.
+- Sửa bài giảng, công thức hay bài mẫu xong thì chạy: node cong-cu/tao-trang.js
+- Kiểm lại: node kiem-tra/trang.js
+- Đếm lượt xem: dán mã GoatCounter vào MA_DEM ở đầu js/dem.js, tăng PB trong cong-cu/tao-trang.js và số ?v= của dem.js trong index.html, rồi chạy lại tao-trang.js.
