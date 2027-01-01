@@ -256,3 +256,18 @@ body[data-mon=van] .dau nav a[aria-current]{color:light-dark(#b01c52,#ff9dbf);ba
 .van-lop a[aria-current]{background:#c7245f;border-color:#c7245f;color:#fff}
 .trich{border-left:5px solid var(--ke);padding:2px 0 2px 14px}
 @media(max-width:480px){.van-lop{gap:8px}.van-lop b{width:100%}.van-lop a{flex:1;padding:7px 4px}}
+/* Hình minh họa trong bảng công thức: m màu chương, c cam, l tím than, n mực */
+.ct-h{margin:0;text-align:center;--hc:light-dark(#d24a00,#ffa35c);--hl:light-dark(#3a3fb5,#b3b8ff);--hm:light-dark(var(--c),color-mix(in oklab,var(--c) 50%,#fff))}
+.ct-h svg{display:block;width:100%;max-width:400px;height:auto;margin:0 auto}.ct-h .dt{background:none;padding:0;border-radius:0}
+.ct-h figcaption{font-size:15.5px;line-height:1.5;color:var(--mo);margin-top:6px;text-wrap:balance}
+.hct path,.hct circle,.hct ellipse{fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hct .h-n{stroke:var(--chu)}.hct .h-m,.hct .h-gm{stroke:var(--hm)}.hct .h-c,.hct .h-gc{stroke:var(--hc)}.hct .h-l,.hct .h-gl{stroke:var(--hl)}
+.hct .h-m,.hct .h-c,.hct .h-l{stroke-width:2.6}.hct .h-x{stroke:var(--mo);stroke-width:1.4}.hct .h-d{stroke:var(--mo);stroke-width:1.5;stroke-dasharray:5 5}
+.hct .h-g,.hct [class^=h-g]{stroke-width:1.5}.hct .h-g,.hct .h-gn{stroke:var(--chu)}
+.hct .h-tm{fill:color-mix(in oklab,var(--hm) 15%,transparent)}.hct .h-tc{fill:color-mix(in oklab,var(--hc) 26%,transparent)}.hct .h-tl{fill:color-mix(in oklab,var(--hl) 15%,transparent)}.hct .h-tx{fill:color-mix(in oklab,var(--mo) 9%,transparent)}
+.hct path[class^=h-t]{stroke:none}
+.hct .h-bn{fill:var(--chu)}.hct .h-bm{fill:var(--hm)}.hct .h-bc{fill:var(--hc)}.hct .h-bl{fill:var(--hl)}.hct .h-bx{fill:var(--mo)}
+.hct text{font:600 14.5px "Be Vietnam Pro",sans-serif;fill:var(--chu);paint-order:stroke;stroke:var(--the);stroke-width:4px;stroke-linejoin:round}
+.hct .h-cm{fill:var(--hm)}.hct .h-cc{fill:var(--hc)}.hct .h-cl{fill:var(--hl)}
+.an-hv .ct-h{display:none}
+@media print{.ct-h svg{max-width:210px}.ct-h figcaption{font-size:10px}}
