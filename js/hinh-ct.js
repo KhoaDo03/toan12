@@ -32,6 +32,7 @@ const HINHCT = (() => {
   const dt = o => veDT({ w: 320, h: 190, ...o });
   const K = chieu(75, 105, 44), K0 = chieu(140, 125, 36); // K cho mặt phẳng nằm ngang, K0 cho hệ trục
 
+  globalThis.HINHVE = { P, doan, gap, mien, chu, cham, ten, vt, huong, vuong, goc, bang, giua, kichThuoc, elip, vongTron, tamElip, chieu, cong, tru, cham3, dt };  // dùng lại cho lớp khác
   const H = {};
   // ==== Kiến thức nền
   H['Hệ thức cơ bản'] = ['Trên đường tròn bán kính 1, cos x và sin x là hai cạnh góc vuông, cạnh huyền bằng 1.', () => { const o = [150, 105], R = 72, g = -.85, m = [o[0] + R * Math.cos(g), o[1] + R * Math.sin(g)], h = [m[0], o[1]]; return vongTron(o, R) + vt([60, 105], [248, 105], 'n') + vt([150, 184], [150, 14], 'n') + doan(o, m, 'n') + doan(o, h, 'm') + doan(h, m, 'c') + vuong(h, o, m) + cham(m, 'M', 12, -4) + chu([174, 121], 'cos x', 'm') + chu([h[0] + 24, 84], 'sin x', 'c') + chu([161, 76], '1') + goc(o, h, m, 17, 'x', 'l', 9) + chu([141, 120], 'O'); }];

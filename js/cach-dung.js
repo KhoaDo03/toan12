@@ -2,9 +2,9 @@
 const CACHDUNG = (() => {
   const $ = s => document.querySelector(s);
   const VIEC = [
-    ['Học một bài Toán', 'Bấm <a href="#/toan">Toán 12</a>, chọn bài. Trong bài có năm phần, đi từ trái sang phải: Lý thuyết, Ví dụ, Dạng bài, Video, Bài tập. Mệt thì xem video trước cũng được.'],
+    ['Học một bài Toán', 'Bấm <a href="#/toan">Toán</a>, chọn lớp 9 hoặc lớp 12, rồi chọn bài. Trong bài, đi từ trái sang phải: Lý thuyết, Ví dụ, Dạng bài, Bài tập. Toán 12 có thêm phần Video, Toán 9 thì chưa.'],
     ['Học môn Văn', 'Bấm <a href="#/van">Văn</a> rồi chọn lớp 6, 7, 8 hoặc 9. Lớp 6, 7, 8 có bài giảng, bài mẫu và đọc hiểu nằm chung một trang. Với lớp 9, muốn xem thì vào <a href="#/van/video">Video</a>, muốn đọc thì vào <a href="#/van/bai">Kiến thức</a> hoặc <a href="#/van/de">Bài mẫu</a>. Bí mở bài thì mở <a href="#/van/kho/mk">kho mở bài</a>, thiếu dẫn chứng thì mở <a href="#/van/kho/dc">kho dẫn chứng</a>. Không cần đăng nhập.'],
-    ['Xem video', 'Toán: mở bài rồi bấm phần Video. Văn: vào <a href="#/van/video">Video</a>, chọn chủ đề như mở bài, dẫn chứng, sửa lỗi câu.'],
+    ['Xem video', 'Toán 12: mở bài rồi bấm phần Video. Văn: vào <a href="#/van/video">Video</a>, chọn chủ đề như mở bài, dẫn chứng, sửa lỗi câu.'],
     ['Làm đề thi thử Toán', 'Vào <a href="#/thi">Thi thử</a>, chọn kỳ, chương hoặc bài. Bấm Bắt đầu là đồng hồ chạy. Nộp xong sẽ thấy điểm và lời giải, có công thức ghi trước.'],
     ['Thi đấu với bạn', 'Vào <a href="#/phong">Thi đấu</a>, tạo phòng rồi gửi mã 6 ký tự cho bạn. Bạn nhập mã là vào chung.'],
     ['Không biết hôm nay học gì', 'Mở <a href="#/hom-nay">Hôm nay ôn gì</a>. Web chọn sẵn 10 câu Toán từ những chỗ em hay sai.'],
