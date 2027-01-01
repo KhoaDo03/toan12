@@ -73,6 +73,7 @@ H['Hình trụ'] = ['Mặt xung quanh trải ra là hình chữ nhật: một c�
 H['Hình nón'] = ['Đường sinh l, chiều cao h và bán kính R tạo thành tam giác vuông.', () => { const o = [160, 140], s = [160, 25], b = [225, 140]; return tamElip(o, 65, 18, 'c') + elip(o, 65, 18) + doan(s, [95, 140]) + doan(s, b, 'm') + doan(s, o, 'd') + doan(o, b, 'c') + vuong(o, s, b) + chu([206, 82], 'l', 'm') + chu([149, 92], 'h', 'l') + chu([192, 134], 'R', 'c') + cham(s, 'S', 0, -6) + cham(o, 'O', -10, 2); }];
 H['Mặt cầu, hình cầu'] = ['Mọi điểm trên mặt cầu cách tâm một khoảng R.', () => vongTron(C0, 76, 'n', 'm') + elip(C0, 76, 21) + doan(C0, tr(C0, 76, 40), 'c') + cham(C0, 'O', -11, 4) + chu([184, 64], 'R', 'c')];
 H['Hình cầu nằm vừa khít trong hình trụ'] = ['Hộp cao 2R. Hình cầu chiếm hai phần ba thể tích hộp.', () => { const c = [150, 95], R = 62; return `<ellipse class="h-n" cx="150" cy="33" rx="62" ry="14"/>` + elip([150, 157], 62, 14) + doan([88, 33], [88, 157]) + doan([212, 33], [212, 157]) + vongTron(c, R, 'c', 'c') + elip(c, R, 15, 'c') + doan(c, [212, 95], 'm') + cham(c) + chu([182, 88], 'R', 'm') + kichThuoc([240, 33], [240, 157], '2R', 18, 5); }];
+for (const t of Object.keys(HINHCT)) delete HINHCT[t]; // không dùng hình lớp 12
 Object.assign(HINHCT, H);
 }
 // Chèn hình vào giữa bài giảng

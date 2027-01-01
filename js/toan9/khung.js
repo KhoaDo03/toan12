@@ -1,6 +1,7 @@
 // Toán 9 theo sách Kết nối tri thức: danh mục chương, bài, kỳ thi và các hàm viết căn dùng chung
 const MUCLUC = {};                                    // chưa có video lớp 9
 const TEN_TT = 'Thi thử vào lớp 10';
+const GOI_Y = ['căn bậc hai, đường tròn, Viète', 'căn bậc hai, Viète, hình nón']; // chữ gợi ý trong ô tìm bài, ô tìm công thức
 const CHUONG_LOP = [
   ['Phương trình và hệ hai phương trình bậc nhất hai ẩn', [1, 2, 3]],
   ['Phương trình và bất phương trình bậc nhất một ẩn', [4, 5, 6]],
@@ -28,15 +29,3 @@ TRANH.splice(0, TRANH.length, ...[
   '<circle cx="120" cy="92" r="70" fill="none" stroke="#fff" stroke-width="6"/><path d="M120 22L181 127H59z" fill="#fff" opacity=".25"/><path d="M120 22L181 127H59z" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round"/><circle cx="120" cy="92" r="34" fill="none" stroke="#ffd23f" stroke-width="6"/>',
   '<path d="M30 52v86a34 12 0 0 0 68 0V52" fill="#fff" opacity=".25"/><ellipse cx="64" cy="52" rx="34" ry="12" fill="#ffd23f"/><path d="M30 52v86a34 12 0 0 0 68 0V52" fill="none" stroke="#fff" stroke-width="5"/><circle cx="168" cy="98" r="48" fill="#fff" opacity=".25"/><circle cx="168" cy="98" r="48" fill="none" stroke="#fff" stroke-width="5"/><path d="M120 98a48 15 0 0 0 96 0" fill="none" stroke="#ffd23f" stroke-width="5"/>',
 ].map(x => `<svg class="tranh" viewBox="0 0 240 180" aria-hidden="true">${x}</svg>`));
-// √n = a√b với b không còn chia hết cho số chính phương
-const rutCan = n => { for (let i = Math.floor(Math.sqrt(n)); i > 1; i--) if (n % (i * i) === 0) return [i, n / (i * i)]; return [1, n]; };
-const cT = (a, b) => !a || !b ? '0' : b === 1 ? String(a) : `${a === 1 ? '' : a === -1 ? '-' : a}\\sqrt{${b}}`;
-const canT = n => cT(...rutCan(n));
-// Hệ số đứng trước chữ: 1 thì bỏ, -1 chỉ ghi dấu trừ
-const hs = a => a === 1 ? '' : a === -1 ? '-' : so(a);
-const cp = n => Number.isInteger(Math.sqrt(n));
-// Một ý đúng/sai: d là đúng hay sai, sau đó là câu đúng, câu sai, lời giải
-const yDS = (d, dung, sai, giai) => [d ? dung : sai, d, giai];
-const heT = (a, b) => `\\begin{cases}${a}\\\\${b}\\end{cases}`;
-// ax + by = c, viết gọn hệ số
-const pt2 = (a, b, c) => { let s = ''; [[a, 'x'], [b, 'y']].forEach(([h, x]) => { if (h) s += (h < 0 ? '-' : s ? '+' : '') + (Math.abs(h) === 1 ? '' : so(Math.abs(h))) + x; }); return `${s || 0}=${so(c)}`; };

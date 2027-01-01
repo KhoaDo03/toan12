@@ -1,6 +1,5 @@
 // Tính lại đáp án Toán 9 độc lập với phần sinh đề. Chạy: node kiem-tra/kt9.js [số câu mỗi dạng]
-const fs = require('fs'), J = require('path').join(__dirname, '../js') + '/', doc = f => fs.readFileSync(J + f, 'utf8');
-globalThis.LOPT_ = 9; const { CAU, sinh } = new Function('const TRANH=[];' + ['chung.js', 've.js', 'toan9/khung.js', 'toan9/cau1.js', 'toan9/cau2.js', 'toan9/cau3.js'].map(doc).join('\n') + ';return{CAU,sinh}')();
+const { CAU, sinh } = require('./nap')(9);
 // Đọc số viết bằng TeX: phân số, căn, pi, độ, phần trăm
 const tinh = s => { s = s.replace(/\$|\\,|\\ /g, '').replace(/\\text\{[^}]*\}/g, '').replace(/ *(cm|dm|m)[²³]? *$/, '').replace(/\{,\}/g, '.').replace(/\^\\circ|\\%|%/g, '').replace(/\\cdot/g, '*').replace(/−/g, '-');
   const nhom = i => { let d = 0, j = i; do { if (s[j] === '{') d++; if (s[j] === '}') d--; j++; } while (d); return [s.slice(i + 1, j - 1), j]; }; let o = '', i = 0; const them = t => { if (/[\w.)]$/.test(o) && /^[\w(]/.test(t) && !(/[\d.]$/.test(o) && /^[\d.]/.test(t))) o += '*'; o += t; };
