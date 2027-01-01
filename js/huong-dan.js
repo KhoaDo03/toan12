@@ -5,7 +5,7 @@
   const TAB = ['.tab', 'Năm phần của bài', 'Nên đi từ trái sang: đọc lý thuyết, xem ví dụ, học cách làm từng dạng, xem video, rồi làm bài tập.'], BEN = ['.ben', 'Đi nhanh', 'Mở video của bài, chuyển sang bài khác trong chương, hoặc thi thử riêng bài này.'];
   const MENU = ['.dau nav', 'Các trang chính', 'Bài học để học, Thi thử để làm đề, Thi đấu để so điểm với bạn, Của em để xem kết quả, Công thức để tra nhanh.'], TK = ['#tk', 'Đăng nhập', 'Đăng nhập thì đổi máy vẫn còn kết quả. Không đăng nhập vẫn học và thi bình thường.'];
   const CAU = ['.cau.hien, .cau', 'Đọc màu của câu hỏi', 'Dải màu trên cùng là mức độ: xanh lá là nhận biết, vàng là thông hiểu, đỏ là vận dụng.'];
-  const MENUV = ['.dau nav', 'Các trang môn Văn', 'Video để xem, Kiến thức và Bài mẫu để đọc.'], DOI = ['.thanh-mon .mon', 'Đổi môn', 'Bấm để chuyển giữa Toán 12 và Văn 9. Menu đổi theo môn đang chọn.'], CD = ['#link-cd', 'Cách dùng web', 'Hướng dẫn từng việc và cách gỡ trục trặc hay gặp.'];
+  const MENUV = ['.dau nav', 'Các trang môn Văn', 'Video để xem, Kiến thức và Bài mẫu để đọc.'], DOI = ['.thanh-mon .mon', 'Đổi môn', 'Bấm để chuyển giữa Toán và Văn. Menu đổi theo môn đang chọn.'], CD = ['#link-cd', 'Cách dùng web', 'Hướng dẫn từng việc và cách gỡ trục trặc hay gặp.'];
   const HD = [
     [co('.cong'), [['.cong-hai', 'Chọn môn', 'Mỗi môn có trang riêng, menu riêng. Lúc nào cũng quay lại đây được bằng cách bấm logo.'], ['#giao-the > *', 'Bài được giao', 'Bài thầy cô giao cho lớp em.'], ['.cong-cd', 'Khi bị kẹt', 'Cách dùng từng phần và cách gỡ lỗi hay gặp.'], TK]],
     [co('.dh-vb'), [['.dh-vb', 'Văn bản', 'Đọc hết một lượt trước khi xem câu hỏi.'], ['.dh-cau', 'Câu hỏi và trả lời', 'Nhãn màu cho biết mức câu hỏi. Bên dưới là câu trả lời mẫu và mẹo làm.'], MENUV]],

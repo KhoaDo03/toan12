@@ -17,4 +17,14 @@ VAN_VH.forEach((x, i) => {
 VAN_VHBAI.forEach((x, i) => { if (!x.t || !x.mt.length || x.lt.length < 2 || !x.vd.length) L('bài vh', i + 1); x.mx.forEach(m => VAN_VH[m - 1] || L('mx', i + 1, m)); });
 VAN_DE.forEach((x, i) => { const n = x.mau ? chu(x.mau.map(p => p[1]).join(' ')) : 0; if (!x.mau) L('đề', i + 1, 'không có bài mẫu'); if (x.k === 'bai' ? n < 440 || n > 680 : n < 180 || n > 270) L('đề', i + 1, x.t, n, 'chữ'); if (i > 21) console.log('đề', i + 1, x.t, n, 'video', VAN_VIDEO.filter(v => x.v.test(v[1])).length); });
 VAN_MK.forEach(x => { const d = VAN_DE[x[3] - 1]; console.log('mk', x[0], '->', d ? d.t : L('mk', x[0])); });
+// Lớp 6, 7, 8
+for (const n of [6, 7, 8]) {
+  const D = vm.runInContext(fs.readFileSync(path.join(G, `js/van/lop${n}.js`), 'utf8') + `;VAN_LOP[${n}]`, c), rieng = moi + ' ' + doi([...D.mau, ...D.dh].map(x => (x.vb || '') + ' ' + x.t).join(' ')); console.log(`Lớp ${n}: ${D.bai.length} bài giảng, ${D.mau.length} bài mẫu, ${D.dh.length} đọc hiểu`);
+  D.bai.forEach((x, i) => { if (!['Đọc', 'Tiếng Việt', 'Viết'].includes(x.n) || !x.mt.length || x.lt.length < 2 || !x.vd.length || x.vd[0].length !== 3) L(`lop${n} b${i + 1}`, x.t); });
+  D.mau.forEach((x, i) => {
+    const ten = `lop${n} m${i + 1} ${x.t}`, so = chu(x.mau.map(p => p[1]).join(' ')), min = x.mau.length === 1 ? 140 : x.k === 'khac' ? 150 : n === 6 ? 260 : 330; if (!D.loai.some(y => y[0] === x.k) || !x.d || !x.bay || !x.y.length) L(ten, 'thiếu phần'); if (so < min || so > 800) L(ten, so, 'chữ'); console.log(' ', ten, so); if (/Đóng vai/.test(x.t)) return;
+    if (['cx', 'pt', 'nv'].includes(x.k)) for (const p of x.mau) p[1].split('"').forEach((q, j) => { if (j % 2 && doi(q) && !rieng.includes(doi(q))) console.log('  xem lời trích', ten, '|', q); });
+  });
+  D.dh.forEach((x, i) => { const v = doi(x.vb); if (x.cau.length !== 5) L(`lop${n} d${i + 1}`, 'số câu'); x.cau.forEach(k => { if (!['Nhận biết', 'Thông hiểu', 'Vận dụng'].includes(k[0])) L('mức', k[0]); `${k[1]} ${k[2]}`.split('"').forEach((q, j) => { if (j % 2 && !v.includes(doi(q))) console.log('  xem lời trích', `lop${n} d${i + 1}`, x.t, '|', q); }); }); });
+}
 console.log(loi ? `${loi} lỗi` : 'Môn Văn ổn');

@@ -11,7 +11,7 @@ const tinh = (t, lon) => { try { return katex.renderToString(t, { displayMode: l
 const tx = s => {
   const M = []; s = String(s).replace(/\$\$([\s\S]+?)\$\$/g, (_, t) => (M.push(tinh(t, true)), `\u0001${M.length - 1}\u0002`)).replace(/\$([^$]+)\$/g, (_, t) => (M.push(tinh(t, false)), `\u0001${M.length - 1}\u0002`));
   s = s.replace(/<div class="bang2">([\s\S]*?)<\/div>/g, (_, t) => `<div class="bang2">${t.split('|').map(x => `<div>${x}</div>`).join('')}</div>`).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
-  s = s.split(/\n\s*\n/).map(p => { let o = '', l = '', dong = () => { if (l) { o += `</${l}>`; l = ''; } }; p.split('\n').forEach(d => { const m = /^\s*(-|\d+\.) (.*)$/.exec(d); if (m) { const k = m[1] === '-' ? 'ul' : 'ol'; if (l !== k) { dong(); o += `<${k}>`; l = k; } o += `<li>${m[2]}</li>`; } else { dong(); if (d.trim()) o += /^\s*<(div|svg)/.test(d) ? d : `<div class="d">${d}</div>`; } }); dong(); return o; }).join('<div style="height:10px"></div>');
+  s = s.split(/\n\s*\n/).map(p => { let o = '', l = '', dong = () => { if (l) { o += `</${l}>`; l = ''; } }; p.split('\n').forEach(d => { const m = /^\s*(-|\d+\.) (.*)$/.exec(d); if (m) { const k = m[1] === '-' ? 'ul' : 'ol'; if (l !== k) { dong(); o += `<${k}>`; l = k; } o += `<li>${m[2]}</li>`; } else { dong(); if (d.trim()) o += /^\s*<(div|svg)/.test(d) ? d : d.startsWith('> ') ? `<div class="d trich">${d.slice(2)}</div>` : `<div class="d">${d}</div>`; } }); dong(); return o; }).join('<div style="height:10px"></div>');
   return s.replace(/\u0001(\d+)\u0002/g, (_, i) => M[i]);
 };
 const dong = s => tx(s).replace(/^<div class="d">([\s\S]*)<\/div>$/, '$1');

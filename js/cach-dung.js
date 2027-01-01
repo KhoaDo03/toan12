@@ -3,7 +3,7 @@ const CACHDUNG = (() => {
   const $ = s => document.querySelector(s);
   const VIEC = [
     ['Học một bài Toán', 'Bấm <a href="#/toan">Toán 12</a>, chọn bài. Trong bài có năm phần, đi từ trái sang phải: Lý thuyết, Ví dụ, Dạng bài, Video, Bài tập. Mệt thì xem video trước cũng được.'],
-    ['Học môn Văn', 'Bấm <a href="#/van">Văn 9</a>. Muốn xem thì vào <a href="#/van/video">Video</a>, muốn đọc thì vào <a href="#/van/bai">Kiến thức</a> hoặc <a href="#/van/de">Bài mẫu</a>. Bí mở bài thì mở <a href="#/van/kho/mk">kho mở bài</a>, thiếu dẫn chứng thì mở <a href="#/van/kho/dc">kho dẫn chứng</a>. Không cần đăng nhập.'],
+    ['Học môn Văn', 'Bấm <a href="#/van">Văn</a> rồi chọn lớp 6, 7, 8 hoặc 9. Lớp 6, 7, 8 có bài giảng, bài mẫu và đọc hiểu nằm chung một trang. Với lớp 9, muốn xem thì vào <a href="#/van/video">Video</a>, muốn đọc thì vào <a href="#/van/bai">Kiến thức</a> hoặc <a href="#/van/de">Bài mẫu</a>. Bí mở bài thì mở <a href="#/van/kho/mk">kho mở bài</a>, thiếu dẫn chứng thì mở <a href="#/van/kho/dc">kho dẫn chứng</a>. Không cần đăng nhập.'],
     ['Xem video', 'Toán: mở bài rồi bấm phần Video. Văn: vào <a href="#/van/video">Video</a>, chọn chủ đề như mở bài, dẫn chứng, sửa lỗi câu.'],
     ['Làm đề thi thử Toán', 'Vào <a href="#/thi">Thi thử</a>, chọn kỳ, chương hoặc bài. Bấm Bắt đầu là đồng hồ chạy. Nộp xong sẽ thấy điểm và lời giải, có công thức ghi trước.'],
     ['Thi đấu với bạn', 'Vào <a href="#/phong">Thi đấu</a>, tạo phòng rồi gửi mã 6 ký tự cho bạn. Bạn nhập mã là vào chung.'],
@@ -27,7 +27,7 @@ const CACHDUNG = (() => {
   const muc = L => L.map(([t, n]) => `<details class="cd-o"><summary>${t}</summary><p>${n}</p></details>`).join('');
   const trang = () => {
     document.title = 'Cách dùng web'; $('#app').innerHTML = `<div class="khoi"><div class="hep"><h1>Cách dùng web</h1><p>Bấm vào việc em cần. Đang ở trang nào mà chưa hiểu, bấm nút dấu hỏi trên đầu trang để web chỉ từng chỗ của trang đó.</p>
-    <section class="phan hopt"><h2>Bắt đầu trong ba bước</h2><ol><li>Chọn môn ở thanh trên cùng: Toán 12 hoặc Văn 9.</li><li>Toán: mở bài đầu tiên, đọc rồi làm vài câu ngay. Văn: xem một video rồi đọc một bài mẫu cùng chủ đề.</li><li>Mỗi ngày quay lại khoảng 20 phút. Học đều thì nhớ lâu hơn học dồn.</li></ol><p>Không cần đăng nhập vẫn học được mọi phần đang mở.</p></section>
+    <section class="phan hopt"><h2>Bắt đầu trong ba bước</h2><ol><li>Chọn môn ở thanh trên cùng: Toán hoặc Văn.</li><li>Toán: mở bài đầu tiên, đọc rồi làm vài câu ngay. Văn: xem một video rồi đọc một bài mẫu cùng chủ đề.</li><li>Mỗi ngày quay lại khoảng 20 phút. Học đều thì nhớ lâu hơn học dồn.</li></ol><p>Không cần đăng nhập vẫn học được mọi phần đang mở.</p></section>
     <h2>Em muốn…</h2><div class="cd-ds">${muc(VIEC)}</div><h2>Gặp trục trặc</h2><div class="cd-ds">${muc(KET)}</div>
     <section class="phan hopt"><h2>Vẫn chưa làm được?</h2><p>Nói rõ em đang ở trang nào, bấm gì và thấy gì thì sẽ được giúp nhanh hơn.</p><p class="hang">${VIP.co ? `<a class="nut chinh" href="${VIP.link}" target="_blank" rel="noopener">Nhắn Zalo</a>` : ''}<button class="nut" data-gy="">Gửi góp ý</button></p></section></div></div>`;
   };
