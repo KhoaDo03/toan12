@@ -246,3 +246,7 @@ body[data-mon=van] .dau nav a[aria-current]{color:light-dark(#b01c52,#ff9dbf);ba
 /* Đọc hiểu */
 .dh-vb p{line-height:1.95;font-size:1.05em;margin:0 0 8px}.dh-tho{width:fit-content;max-width:100%;margin:0 auto 12px}.dh-tho p{margin:0 0 18px;line-height:2}.dh-vb .ghi{font-size:15px;color:var(--mo);margin-top:14px}.dh-hoi{font-size:1.05em;margin:0 0 12px}.dh-hoi .nhan{margin-right:8px}.dh-dap{border-left:6px solid #0b7b55;background:var(--ndung);border-radius:12px;padding:12px 18px}.dh-dap>b{color:var(--dung)}.dh-dap p{margin:4px 0 0;line-height:1.85}.dh-meo{margin:12px 0 0;padding:10px 16px;border-radius:12px;background:light-dark(#fff4cc,#3b3415)}.phan.dh-cau{margin-bottom:18px}.van-bai+h2{margin-top:6px}
 @media(max-width:480px){.dh-tho p{font-size:15px;letter-spacing:-.01em}}
+.ds a:not(:has(.n)){grid-template-columns:1fr auto}
+.vv-doc{margin:0 0 20px}
+.van-kho{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));margin-top:16px}
+@media(max-width:480px){.vv-doc .ds a:not(:has(.n)),.van-de .ds a:not(:has(.n)){grid-template-columns:1fr}}
