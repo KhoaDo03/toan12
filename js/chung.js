@@ -1,7 +1,7 @@
 // Công cụ dùng chung: số ngẫu nhiên theo mã đề, viết số/đa thức ra công thức, kho câu hỏi
 const T = String.raw;
-// Lớp đang mở (index.html đặt theo ?lop=9, ?lop=10). Mã đề gửi lên máy chủ của lớp khác 12 có tiền tố, ví dụ 9_ck1
-const LOPT = globalThis.LOPT_ || 12, KG = 'toan' + LOPT, LOPS = [9, 10, 12], urlLop = (n, h = '#/toan') => (n === 12 ? './' : `./?lop=${n}`) + h;
+// Lớp đang mở (index.html đặt theo ?lop=9, 10 hoặc 11). Mã đề gửi lên máy chủ của lớp khác 12 có tiền tố, ví dụ 9_ck1
+const LOPT = globalThis.LOPT_ || 12, KG = 'toan' + LOPT, LOPS = [9, 10, 11, 12], urlLop = (n, h = '#/toan') => (n === 12 ? './' : `./?lop=${n}`) + h;
 const maK = k => LOPT === 12 ? k : `${LOPT}_${k}`, lopK = k => +(/^(\d+)_/.exec(k)?.[1] || 12), moK = k => lopK(k) !== LOPT ? null : LOPT === 12 ? k : String(k).replace(/^\d+_/, '');
 const onCu = b => LOPT === 12 && b >= 20; // riêng Toán 12: bài 20 đến 25 là phần ôn lớp 10, 11
 const BAI = {}, CAU = [];

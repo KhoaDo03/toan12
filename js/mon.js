@@ -12,7 +12,7 @@ const MON = (() => {
     return m;
   };
   const trangCong = () => {
-    document.title = 'toanvan27: học Toán 9, 10, 12 và Văn 6 đến 9'; const L = TOAN12.L, v = L.van, daHoc = Object.keys(L.lam || {}).length || Object.keys(v?.bt || {}).length;
+    document.title = 'toanvan27: học Toán 9 đến 12 và Văn 6 đến 9'; const L = TOAN12.L, v = L.van, daHoc = Object.keys(L.lam || {}).length || Object.keys(v?.bt || {}).length;
     $('#app').innerHTML = `<div class="khoi cong"><h1>Hôm nay em học môn nào?</h1><div class="cong-hai">
     <div class="cong-mon toan">${TRANH[0]}<b>Toán</b><span>Bài giảng, ví dụ từng bước, công thức có hình vẽ, bài tập tự đổi số và đề thi.</span><div class="cong-lop">${LOPS.map(n => `<a href="${urlLop(n)}"${n === lopNho() ? ' class="gan"' : ''}>Toán ${n}</a>`).join('')}</div></div>
     <a class="cong-mon van" href="#/van"><svg class="tranh" viewBox="0 0 240 180" aria-hidden="true"><path d="M120 44C94 24 58 22 26 32v112c32-10 68-8 94 12 26-20 62-22 94-12V32c-32-10-68-8-94 12z" fill="#fff" opacity=".2"/><path d="M120 44C94 24 58 22 26 32v112c32-10 68-8 94 12 26-20 62-22 94-12V32c-32-10-68-8-94 12zM120 44v112" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round"/><path d="M46 60c18-4 36-2 54 6M46 86c18-4 36-2 54 6M46 112c18-4 36-2 54 6M140 66c10-5 22-7 34-7" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".8"/><path d="M146 128l44-62 16 11-44 62-20 8z" fill="#ffd23f"/></svg><b>Văn lớp 6 đến lớp 9</b><span>Bài giảng, dàn ý, bài mẫu cho từng lớp. Riêng ôn vào 10 có ${VAN_VIDEO.length} video ngắn, ${VAN_DHBAI.length + VAN_BAI.length + VAN_VHBAI.length} bài kiến thức, ${VAN_DH.length + VAN_DE.length + VAN_VH.length} bài mẫu.</span><i>Vào học Văn</i></a></div>
