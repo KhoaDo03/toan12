@@ -109,7 +109,7 @@ const VAN = (() => {
     <p class="hang truoc-sau"><a class="nut" href="#/van/de/${i > 1 ? `vh${i - 1}` : ''}">${i > 1 ? 'Bài trước' : 'Về danh sách'}</a><a class="nut chinh" href="#/van/de/${i < VAN_VH.length ? `vh${i + 1}` : ''}">${i < VAN_VH.length ? 'Bài tiếp' : 'Về danh sách'}</a></p><p><a href="#/van/bai/vh${kt}">Xem bài giảng: ${VAN_VHBAI[kt - 1].t}</a></p>${hoc()}</div></div>`;
   };
   // ---- Lớp 6, 7, 8: #/van/lop6, /b3 bài giảng, /m4 bài mẫu, /d2 đọc hiểu
-  const LOPV = { 6: 1, 7: 1, 8: 1 }, tai = {}; // số phiên bản của từng tệp lớp, đổi khi sửa tệp
+  const LOPV = { 6: 2, 7: 2, 8: 2 }, tai = {}; // số phiên bản của từng tệp lớp, đổi khi sửa tệp
   const taiLop = n => globalThis.VAN_LOP?.[n] ? Promise.resolve() : tai[n] ||= new Promise((ok, hong) => { const s = document.createElement('script'); s.src = `js/van/lop${n}.js?v=${LOPV[n]}`; s.onload = ok; s.onerror = () => { delete tai[n]; s.remove(); hong(); }; document.head.append(s); });
   // Bài ở phần lớp 9 hợp với lớp dưới
   const THEM = { 6: [['de/vh12', 'Gió lạnh đầu mùa'], ['de/vh24', 'Ca dao về bông sen'], ['kho/dc', 'Kho dẫn chứng, tục ngữ']], 7: [['de/vh3', 'Bạn đến chơi nhà'], ['de/vh5', 'Cảnh khuya'], ['de/vh16', 'Bánh trôi nước'], ['kho/dc', 'Kho dẫn chứng, tục ngữ'], ['video', 'Video ngắn về nghị luận xã hội']], 8: [['de/vh1', 'Qua Đèo Ngang'], ['de/vh2', 'Câu cá mùa thu'], ['de/vh4', 'Thương vợ'], ['de/vh11', 'Nhân vật lão Hạc'], ['bai', 'Bài giảng nghị luận văn học'], ['kho/dc', 'Kho dẫn chứng, tục ngữ'], ['video', 'Video ngắn về nghị luận xã hội']] };
