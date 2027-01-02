@@ -4,11 +4,11 @@ const MON = (() => {
   let nay = ''; try { nay = localStorage.getItem(K) || ''; } catch { }
   const lopNho = () => { try { const n = +localStorage.getItem('toan-lop'); return LOPS.includes(n) ? n : LOPT; } catch { return LOPT; } }; // lớp Toán mở gần nhất
   const dat = (a, b) => {
-    const m = !a ? 'cong' : a === 'van' ? 'van' : CHUNG.includes(a) ? nay || 'toan' : 'toan'; document.body.dataset.mon = m;
+    const m = !a ? 'cong' : a === 'van' || (a === 'bai-viet' && !TK.quyen) ? 'van' : CHUNG.includes(a) || a === 'bai-viet' ? nay || 'toan' : 'toan'; document.body.dataset.mon = m;
     if (a === 'toan') { try { localStorage.setItem('toan-lop', LOPT); } catch { } } { const n = lopNho(), x = $('.thanh-mon [data-mon="toan"]'); x.textContent = `Toán ${m === 'toan' ? LOPT : n}`; x.href = m === 'toan' ? '#/toan' : urlLop(n); const y = $('.thanh-mon [data-mon="van"]'); y.href = LOPT === 12 ? '#/van' : './#/van'; }
     if (m !== 'cong' && m !== nay) { nay = m; try { localStorage.setItem(K, m); } catch { } }
     document.querySelectorAll('.thanh-mon [data-mon]').forEach(x => x.dataset.mon === m ? x.setAttribute('aria-current', 'page') : x.removeAttribute('aria-current')); $('#link-cd').toggleAttribute('hidden', a === 'cach-dung');
-    if (m === 'van') { const n = { bai: 'van-bai', de: 'van-de', kho: 'van-de', video: 'van-video' }[b] || 'van'; document.querySelectorAll('.dau nav a').forEach(x => a === 'van' && x.dataset.n === n ? x.setAttribute('aria-current', 'page') : x.removeAttribute('aria-current')); }
+    if (m === 'van') { const n = { bai: 'van-bai', de: 'van-de', kho: 'van-de', video: 'van-video' }[b] || 'van'; document.querySelectorAll('.dau nav a').forEach(x => (a === 'van' ? x.dataset.n === n : a === 'bai-viet' && x.dataset.n === 'van-viet') ? x.setAttribute('aria-current', 'page') : x.removeAttribute('aria-current')); }
     return m;
   };
   const trangCong = () => {

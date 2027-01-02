@@ -52,13 +52,34 @@ service cloud.firestore {
       allow list, create, update: if laAdmin();
       allow delete: if dangXoa(u) || laAdmin();
     }
-    // VIP: chỉ admin mở, gia hạn, bỏ. den là hạn dùng (mili giây), 0 là không giới hạn. Chủ tài khoản chỉ xem được của mình
+    // VIP: chỉ admin mở, gia hạn, bỏ. den là hạn gói Toán (mili giây), 0 là không giới hạn; van là hạn gói Văn, sl là tổng số bài văn được gửi. Chủ tài khoản chỉ xem được của mình
     match /vip/{u} {
       allow get: if toi(u) || laAdmin();
       allow list: if laAdmin();
-      allow create, update: if laAdmin() && request.resource.data.keys().hasOnly(['ten', 'den', 't'])
-        && request.resource.data.ten is string && request.resource.data.ten.size() <= 40 && request.resource.data.den is number && request.resource.data.t is number;
+      allow create, update: if laAdmin() && request.resource.data.keys().hasOnly(['ten', 'den', 't', 'van', 'sl'])
+        && request.resource.data.ten is string && request.resource.data.ten.size() <= 40 && request.resource.data.get('den', 0) is number && request.resource.data.t is number
+        && request.resource.data.get('van', 0) is number && request.resource.data.get('sl', 0) is int;
       allow delete: if dangXoa(u) || laAdmin();
+    }
+    // Bài văn nhờ chấm: tên document là {uid}_{số thứ tự}, số thứ tự không vượt số bài đã mua. Học sinh gửi rồi không sửa; thầy cô của lớp và admin chấm
+    match /baivan/{b} {
+      function goiVan() { return get(/databases/$(db)/documents/vip/$(request.auth.uid)).data; }
+      allow read: if laAdmin() || (request.auth != null && (resource.data.uid == request.auth.uid || (resource.data.gv == request.auth.uid && laGV())));
+      allow create: if request.auth != null && request.resource.data.uid == request.auth.uid && !exists(/databases/$(db)/documents/xoa/$(request.auth.uid))
+        && request.resource.data.keys().hasOnly(['uid', 'n', 'ten', 'lop', 'gv', 'de', 'kieu', 'nd', 'tt', 'luc'])
+        && request.resource.data.n is int && request.resource.data.n >= 1 && b == request.auth.uid + '_' + string(request.resource.data.n)
+        && goiVan().get('van', 0) > request.time.toMillis() && request.resource.data.n <= goiVan().get('sl', 0)
+        && request.resource.data.luc == request.time && request.resource.data.tt == 'cho'
+        && request.resource.data.gv == get(/databases/$(db)/documents/users/$(request.auth.uid)).data.get('gv', '')
+        && request.resource.data.ten is string && request.resource.data.ten.size() <= 40 && request.resource.data.lop is string && request.resource.data.lop.size() <= 20
+        && request.resource.data.de is string && request.resource.data.de.size() > 0 && request.resource.data.de.size() <= 600 && request.resource.data.kieu in ['doan', 'bai', 'khac']
+        && request.resource.data.nd is string && request.resource.data.nd.size() > 0 && request.resource.data.nd.size() <= 12000;
+      allow update: if (laAdmin() || (laGV() && resource.data.gv == request.auth.uid))
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['tt', 'diem', 'nx', 'gc', 'cham', 'nguoi']) && request.resource.data.tt == 'xong'
+        && request.resource.data.diem is number && request.resource.data.diem >= -1 && request.resource.data.diem <= 10 && request.resource.data.cham is number
+        && request.resource.data.nx is string && request.resource.data.nx.size() <= 3000 && request.resource.data.gc is string && request.resource.data.gc.size() <= 12000
+        && request.resource.data.nguoi is string && request.resource.data.nguoi.size() <= 40;
+      allow delete: if laAdmin() || dangXoa(resource.data.uid);
     }
     // Lớp: mã lớp là tên document. Biết mã thì xem được tên lớp, không liệt kê được lớp của người khác
     match /lop/{m} {

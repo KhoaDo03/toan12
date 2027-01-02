@@ -1,6 +1,13 @@
 // Trang cách dùng web: việc muốn làm, trục trặc hay gặp, và chỗ hỏi khi vẫn kẹt
 const CACHDUNG = (() => {
   const $ = s => document.querySelector(s);
+  // Video hướng dẫn: [tên tệp trong video/huong-dan, tên, dành cho ai, số giây, [[giây, phần], …]]
+  const PHIM = [
+    ['hoc-sinh', 'Video cho học sinh', 'Từ lúc tạo tài khoản đến lúc nộp bài.', 210, [[0, 'Mở web'], [19.9, 'Tạo tài khoản'], [55.2, 'Học một bài Toán'], [90.7, 'Thi thử'], [132.4, 'Mỗi ngày ôn gì'], [143.4, 'Bài thầy cô giao'], [153.8, 'Học Văn'], [190.6, 'VIP và hỏi bài']]],
+    ['thay-co', 'Video cho thầy cô', 'Tạo lớp, giao bài, xem kết quả và chấm bài văn.', 143, [[0, 'Đăng ký tài khoản thầy cô'], [33.4, 'Tạo lớp'], [45.2, 'Xem học sinh'], [65.8, 'Giao bài'], [101.4, 'Chấm bài văn'], [126.7, 'Thi đấu và trợ giúp']]]
+  ];
+  const phim = ([f, t, ai, d, C]) => `<section class="phan hopt cd-phim ${f}"><div class="cd-khung"><video controls playsinline preload="none" poster="video/huong-dan/${f}.jpg" src="video/huong-dan/${f}.mp4"></video></div><div><h2>${t}</h2><p>${ai} Dài ${phut(d)}, có phụ đề sẵn. Bấm một phần để xem ngay chỗ đó.</p><ol>${C.map(([s, n]) => `<li><button type="button" data-s="${s}">${n}</button></li>`).join('')}</ol><p class="kq s" role="alert"></p></div></section>`, phut = d => `${Math.floor(d / 60)} phút${Math.round(d % 60) ? ` ${Math.round(d % 60)} giây` : ''}`;
+  const ganPhim = () => document.querySelectorAll('.cd-phim').forEach(o => { const v = o.querySelector('video'); v.onplay = () => document.querySelectorAll('.cd-phim video').forEach(x => x !== v && x.pause()); v.onerror = () => { o.querySelector('.kq').textContent = 'Chưa mở được video. Kiểm tra mạng rồi tải lại trang nhé.'; }; o.onclick = e => { const b = e.target.closest('[data-s]'); if (!b) return; const di = () => { v.currentTime = +b.dataset.s; }; v.readyState ? di() : v.addEventListener('loadedmetadata', di, { once: true }); v.play().catch(() => { }); v.scrollIntoView({ block: 'nearest' }); }; });
   const VIEC = [
     ['Học một bài Toán', 'Bấm <a href="#/toan">Toán</a>, chọn lớp của em, rồi chọn bài. Trong bài, đi từ trái sang phải: Lý thuyết, Ví dụ, Dạng bài, Bài tập. Toán 12 có thêm phần Video, các lớp khác thì chưa.'],
     ['Học môn Văn', 'Bấm <a href="#/van">Văn</a> rồi chọn lớp 6, 7, 8 hoặc 9. Lớp 6, 7, 8 có bài giảng, bài mẫu và đọc hiểu nằm chung một trang. Với lớp 9, muốn xem thì vào <a href="#/van/video">Video</a>, muốn đọc thì vào <a href="#/van/bai">Kiến thức</a> hoặc <a href="#/van/de">Bài mẫu</a>. Bí mở bài thì mở <a href="#/van/kho/mk">kho mở bài</a>, thiếu dẫn chứng thì mở <a href="#/van/kho/dc">kho dẫn chứng</a>. Không cần đăng nhập.'],
@@ -10,6 +17,7 @@ const CACHDUNG = (() => {
     ['Không biết hôm nay học gì', 'Mở <a href="#/hom-nay">Hôm nay ôn gì</a>. Web chọn sẵn 10 câu Toán từ những chỗ em hay sai.'],
     ['Xem lại câu làm sai', 'Vào <a href="#/cua-em">Của em</a> để xem dạng hay sai và sổ câu sai. Bài thi cũ nằm trong <a href="#/lich-su">Lịch sử làm bài</a>.'],
     ['Nhận bài thầy cô giao', '<a href="#/tai-khoan">Đăng nhập</a>, nhập mã lớp 6 ký tự thầy cô cho. Bài được giao hiện ở <a href="#/bai-giao">Bài được giao</a> và ở trang đầu.'],
+    ['Viết bài văn nhờ thầy cô chấm', 'Cần có VIP Văn. Vào <a href="#/bai-viet">Viết bài</a>, chép đề, viết rồi bấm gửi. Thầy cô chấm xong thì điểm, nhận xét và chỗ sửa từng đoạn hiện ở chính trang đó.'],
     ['Mua VIP hoặc học thêm', 'Vào <a href="#/vip">VIP và học thêm</a> để xem từng gói có gì, chép tin nhắn mẫu rồi gửi qua Zalo.'],
   ];
   const KET = [
@@ -28,9 +36,9 @@ const CACHDUNG = (() => {
   const muc = L => L.map(([t, n]) => `<details class="cd-o"><summary>${t}</summary><p>${n}</p></details>`).join('');
   const trang = () => {
     document.title = 'Cách dùng web'; $('#app').innerHTML = `<div class="khoi"><div class="hep"><h1>Cách dùng web</h1><p>Bấm vào việc em cần. Đang ở trang nào mà chưa hiểu, bấm nút dấu hỏi trên đầu trang để web chỉ từng chỗ của trang đó.</p>
-    <section class="phan hopt"><h2>Bắt đầu trong ba bước</h2><ol><li>Chọn môn ở thanh trên cùng: Toán hoặc Văn.</li><li>Toán: mở bài đầu tiên, đọc rồi làm vài câu ngay. Văn: xem một video rồi đọc một bài mẫu cùng chủ đề.</li><li>Mỗi ngày quay lại khoảng 20 phút. Học đều thì nhớ lâu hơn học dồn.</li></ol><p>Không cần đăng nhập vẫn xem bài giảng, công thức, video và làm bài tập được. Chỉ thi thử là cần tài khoản.</p></section>
+    ${(TK.quyen ? [...PHIM].reverse() : PHIM).map(phim).join('')}<section class="phan hopt"><h2>Bắt đầu trong ba bước</h2><ol><li>Chọn môn ở thanh trên cùng: Toán hoặc Văn.</li><li>Toán: mở bài đầu tiên, đọc rồi làm vài câu ngay. Văn: xem một video rồi đọc một bài mẫu cùng chủ đề.</li><li>Mỗi ngày quay lại khoảng 20 phút. Học đều thì nhớ lâu hơn học dồn.</li></ol><p>Không cần đăng nhập vẫn xem bài giảng, công thức, video và làm bài tập được. Chỉ thi thử là cần tài khoản.</p></section>
     <h2>Em muốn…</h2><div class="cd-ds">${muc(VIEC)}</div><h2>Gặp trục trặc</h2><div class="cd-ds">${muc(KET)}</div>
-    <section class="phan hopt"><h2>Vẫn chưa làm được?</h2><p>Nói rõ em đang ở trang nào, bấm gì và thấy gì thì sẽ được giúp nhanh hơn.</p><p class="hang">${VIP.co ? `<a class="nut chinh" href="${VIP.link}" target="_blank" rel="noopener">Nhắn Zalo</a>` : ''}<button class="nut" data-gy="">Gửi góp ý</button></p></section></div></div>`;
+    <section class="phan hopt"><h2>Vẫn chưa làm được?</h2><p>Nói rõ em đang ở trang nào, bấm gì và thấy gì thì sẽ được giúp nhanh hơn.</p><p class="hang">${VIP.co ? `<a class="nut chinh" href="${VIP.link}" target="_blank" rel="noopener">Nhắn Zalo</a>` : ''}<button class="nut" data-gy="">Gửi góp ý</button></p></section></div></div>`; ganPhim();
   };
   return { trang };
 })();
