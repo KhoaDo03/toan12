@@ -289,3 +289,7 @@ body[data-mon=toan] .van-lop a[aria-current]{background:#2a55f0;border-color:#2a
 .bang-so th{text-align:left;font-weight:600;background:color-mix(in oklab,var(--c) 10%,var(--the))}
 
 .chan a{color:inherit}
+
+/* Gói VIP và số đề miễn phí */
+.goi-ds{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px;margin:0 0 26px}.goi{background:var(--the);border:2px solid var(--ke);border-top:8px solid var(--ke);border-radius:20px;padding:18px 20px}.goi.toan{border-top-color:#2f5bff}.goi.van{border-top-color:#c7245f}.goi h2{margin:0;font-size:21px}.goi-gia{margin:4px 0 10px}.goi-gia b{font:800 30px/1.2 Lexend,sans-serif;color:var(--muc)}.goi ul{margin:0;padding-left:20px}.goi li{margin:7px 0;line-height:1.5}
+.vip-dong:not(:empty){display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;background:var(--the);border:2px solid var(--ke);border-left:8px solid #ffd23f;border-radius:14px;padding:11px 16px;margin:0 0 20px}.vip-dong>span{flex:1 1 240px}.vip-dong a:not(.nut){min-height:44px;display:inline-flex;align-items:center;font-weight:600}.vip-chan-de{background:var(--giay);border-left:8px solid #ffd23f;border-radius:14px;padding:12px 18px;margin:16px 0}.vip-chan-de p{margin:0}

@@ -23,6 +23,8 @@ const videoDe = (k, s, cu) => cu ? [] : (VIDEO_DE[`${k}-${s}`] || []).filter(v =
 const videoCua = id => +Object.keys(VIDEO_DANG).find(v => MUCLUC[v] && VIDEO_DANG[v].includes(id)) || 0;
 // ===== ZALO nhận tin mua VIP, học thêm: ghi số điện thoại vào đây, để trống thì trang VIP tự ẩn =====
 const ZALO = '0968933815';
+// ===== GÓI VIP: giá mỗi tháng (đồng), số đề thi thử miễn phí mỗi tuần (0 là không giới hạn ai), số bài Văn được chấm mỗi tháng. tu: từ lúc này mới bắt đầu đếm đề =====
+const GOI = { toan: 100000, van: 100000, de: 2, baiVan: 4, tu: 1798891136905 };
 // ===== TÀI KHOẢN: dán cấu hình Firebase vào đây (các giá trị này được phép công khai, quyền do luật Firestore giữ) =====
 const FIREBASE = { apiKey: 'AIzaSyCqGTrlq7BE5bs4bWeu-4Dog_7srr9fMyE', authDomain: 'toan12-4b20e.firebaseapp.com', projectId: 'toan12-4b20e', appId: '1:317856439813:web:33f2afa3196a47bfb6866c' };
 

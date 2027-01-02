@@ -1,27 +1,68 @@
-// VIP: học sinh nhắn Zalo hỏi mua, quản trị mở VIP bằng tay ở trang của từng tài khoản. ZALO (cau-hinh.js) để trống thì phần này tự ẩn.
+// VIP: học sinh nhắn Zalo hỏi mua, quản trị mở VIP Toán bằng tay ở trang của từng tài khoản. Giá và số đề miễn phí nằm ở GOI (cau-hinh.js). Gói Văn là chấm bài qua Zalo nên web không khóa gì. ZALO (cau-hinh.js) để trống thì phần này tự ẩn.
 const VIP = (() => {
   const $ = s => document.querySelector(s), esc = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
-  const so = String(ZALO).replace(/\D/g, ''), co = so.length >= 9, link = 'https://zalo.me/' + so, ma = u => String(u).slice(0, 6).toUpperCase();
+  const so = String(ZALO).replace(/\D/g, ''), co = so.length >= 9, link = 'https://zalo.me/' + so, soDep = so.replace(/(\d{4})(\d{3})(\d+)/, '$1 $2 $3'), ma = u => String(u).slice(0, 6).toUpperCase();
   const con = v => !!v && (v.den === 0 || v.den > Date.now()), ngay = t => new Date(t).toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric' }), han = v => v.den === 0 ? 'không giới hạn' : (con(v) ? 'đến hết ngày ' : 'đã hết hạn ngày ') + ngay(v.den);
   const HAN = [['1', '1 tháng'], ['3', '3 tháng'], ['6', '6 tháng'], ['12', '1 năm'], ['0', 'Không giới hạn']];
   // Còn hạn thì cộng tiếp vào hạn cũ, hết hạn hoặc chưa có thì tính từ hôm nay
   const tinhHan = (cu, thang, nay = Date.now()) => { if (!+thang) return 0; const d = new Date(cu?.den > nay ? cu.den : nay), n = d.getDate(); d.setMonth(d.getMonth() + +thang); if (d.getDate() !== n) d.setDate(0); d.setHours(23, 59, 59, 0); return d.getTime(); };
-  const trang = () => {
-    document.title = 'VIP và học thêm'; const U = TK.U, v = TK.vip, ten = TK.ho?.ten || U?.ten || '', khung = h => { $('#app').innerHTML = `<div class="khoi"><div class="hep">${h}</div></div>`; };
-    if (!co) return khung('<h1>VIP và học thêm</h1><p class="trong">Phần này đang được chuẩn bị.</p>');
-    const tin = U ? `Chào thầy cô, em muốn mua VIP trên web toanvan27.\nTên: ${ten}\nMã tài khoản: ${ma(U.uid)}` : '';
-    khung(`<h1>VIP và học thêm</h1>${con(v) ? `<p class="trong"><b>Tài khoản của em đang là VIP</b>, ${han(v)}.</p>` : v ? `<p class="trong">VIP của em ${han(v)}. Nhắn Zalo để gia hạn.</p>` : ''}<p>Muốn mua VIP, hoặc học thêm online hay offline, em nhắn Zalo. Giá và cách chuyển khoản sẽ được trả lời ở đó.</p><a class="nut chinh vip-zl" href="${link}" target="_blank" rel="noopener">Nhắn Zalo ${so.replace(/(\d{4})(\d{3})(\d+)/, '$1 $2 $3')}</a>
-    <section class="phan hopt"><h2>Mua VIP thế nào?</h2>${U ? `<ol><li>Chép tin nhắn mẫu dưới đây, để thầy cô biết mở cho tài khoản nào.</li><li>Gửi qua Zalo rồi làm theo hướng dẫn.</li><li>Khi được báo đã mở, tải lại trang này là thấy.</li></ol><pre class="vip-tin" id="vip-tin">${esc(tin)}</pre><button class="nut" id="vip-chep">Chép tin nhắn</button> <span id="vip-bao" role="status"></span>` : TK.xong || !FIREBASE.apiKey ? '<p>VIP gắn với tài khoản, nên em đăng nhập trước đã. Chỉ hỏi về học thêm thì nhắn Zalo luôn được.</p><a class="nut" href="#/tai-khoan">Đăng nhập</a> <a class="nut" href="#/dang-ky">Đăng ký</a>' : '<p>Đang xem tài khoản…</p>'}</section>`);
-    if ($('#vip-chep')) $('#vip-chep').onclick = async () => { try { await navigator.clipboard.writeText(tin); $('#vip-bao').textContent = 'Đã chép. Mở Zalo rồi dán vào.'; } catch { getSelection().selectAllChildren($('#vip-tin')); $('#vip-bao').textContent = 'Chưa chép được, em giữ vào ô tin nhắn để chép.'; } };
+  const tien = n => n % 1000 ? n.toLocaleString('vi-VN') + 'đ' : n / 1000 + 'k', khung = h => { $('#app').innerHTML = `<div class="khoi"><div class="hep">${h}</div></div>`; };
+
+  // ---- Giới hạn đề thi thử. Đếm đề đã NỘP từ thứ Hai; làm lại đề cũ, bài được giao và phòng thi không tính.
+  // Chỉ chặn ở giao diện (web tĩnh), nên khi chưa rõ tài khoản có VIP hay không vì lỗi mạng thì cho làm luôn.
+  const khoa = co && GOI.de > 0, KT = () => 'toan12-tuan:' + TK.U.uid, TREO = 12000, mo = Date.now();
+  const dauTuan = (t = Date.now()) => { const d = new Date(t); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - (d.getDay() + 6) % 7); return d.getTime(); };
+  const docTuan = () => { try { const x = JSON.parse(localStorage.getItem(KT()) || '[]'); return Array.isArray(x) ? x.filter(y => y[0] >= Math.max(dauTuan(), GOI.tu)) : []; } catch { return []; } };
+  const daLam = () => { const tu = Math.max(dauTuan(), GOI.tu), T = TOAN12.L.thi, o = new Set(docTuan().map(x => x[1])); T.forEach(x => { if (x.t >= tu && x.tl && !x.ph && !GIAO.laGiao(x.k, x.s) && !T.some(y => y.k === x.k && y.s === x.s && y.t < tu)) o.add(`${LOPT}:${x.k}-${x.s}`); }); return o.size; };
+  const mien = () => !khoa || !TK.co || TK.loi || (!TK.xong && Date.now() - mo > TREO) || (TK.xong && (TK.quyen || con(TK.vip)));
+  // ok: làm được; ly: vì sao chưa được
+  const quyenThi = (k, s) => {
+    if (mien()) return { ok: true }; if (!TK.xong) return { ly: 'cho' }; if (!TK.U) return { ly: 'vao' };
+    if (GIAO.laGiao(k, s)) return { ok: true, ly: 'giao' }; if (/^m\d/.test(k)) return { ly: 'muc' };
+    if (TOAN12.L.thi.some(x => x.k === k && x.s === +s)) return { ok: true, ly: 'cu' }; const n = Math.max(0, GOI.de - daLam()); return { ok: n > 0, ly: n ? 'con' : 'het', n };
   };
-  const the = () => co ? `<a class="vip-the" href="#/vip"><b>Muốn học thêm hoặc mua VIP?</b><span>Nhắn Zalo để hỏi, học online hay offline đều được</span></a>` : '';
+  const ghiDe = (k, s, t) => { if (!TK.U || mien()) return; const q = quyenThi(k, s); if (q.ly === 'giao' || q.ly === 'cu') return; try { localStorage.setItem(KT(), JSON.stringify([...docTuan(), [t, `${LOPT}:${k}-${s}`]])); } catch { } };
+  const VAO = '<a class="nut chinh" href="#/tai-khoan">Đăng nhập</a> <a class="nut" href="#/dang-ky">Đăng ký</a>', XEM = '<a class="nut chinh" href="#/vip">Xem gói VIP</a>';
+  // Dòng báo số đề còn lại ở trang thi thử
+  const dong = k => {
+    if (!khoa || !TK.co || TK.loi || !TK.xong || TK.quyen) return ''; const o = (t, n) => `<div class="vip-dong"><span>${t}</span>${n}</div>`;
+    if (con(TK.vip)) return o(`<b>VIP Toán</b>: làm đề không giới hạn, ${han(TK.vip)}.`, ''); if (!TK.U) return o(`Đăng nhập để làm đề thi thử, mỗi tuần ${GOI.de} đề miễn phí.`, VAO);
+    if (/^m\d/.test(k || '')) return o('Đề theo mức điểm nằm trong <b>gói VIP Toán</b>.', XEM); const n = Math.max(0, GOI.de - daLam());
+    return o(n ? `Tuần này em còn <b>${n}/${GOI.de} đề</b> miễn phí.` : `Em đã làm hết <b>${GOI.de} đề</b> miễn phí của tuần này. Thứ Hai có lại ${GOI.de} đề mới.`, n ? '<a href="#/vip">Xem gói VIP</a>' : XEM);
+  };
+  let cua = null; // nút bắt đầu đang hiện trên trang
+  const veCong = () => {
+    if (!cua || !cua.o.isConnected) return cua = null; const { o, k, s, kem, bat } = cua, q = quyenThi(k, s), het = `Em đã làm hết ${GOI.de} đề miễn phí của tuần này. Thứ Hai có lại ${GOI.de} đề mới. Trong lúc chờ, em vẫn làm lại đề cũ và bài tập từng bài được.`;
+    o.innerHTML = q.ok ? `${q.ly === 'con' ? `<p class="ghi">Tuần này em còn ${q.n}/${GOI.de} đề miễn phí. Nộp bài mới tính là đã làm.</p>` : q.ly === 'cu' ? '<p class="ghi">Đề này em làm rồi, làm lại không tính vào số đề miễn phí.</p>' : ''}<div class="hang"><button class="nut chinh" id="bat">Bắt đầu làm bài</button>${kem}</div>`
+      : q.ly === 'cho' ? '<p>Đang xem tài khoản…</p>' : `<div class="vip-chan-de"><p>${q.ly === 'vao' ? `Em đăng nhập để làm đề này. Mỗi tuần có ${GOI.de} đề miễn phí, điểm được lưu lại.` : q.ly === 'muc' ? 'Đề theo mức điểm nằm trong gói VIP Toán. Em vẫn làm miễn phí được đề theo kỳ, theo chương và theo bài.' : het}</p></div><div class="hang">${q.ly === 'vao' ? VAO : XEM}${kem}</div>`;
+    const b = o.querySelector('#bat'); if (b) b.onclick = () => quyenThi(k, s).ok ? bat() : veCong();
+  };
+  const cong = (o, k, s, kem, bat) => { cua = { o, k, s, kem, bat }; veCong(); };
+  const ve = () => { const n = $('#vip-dong'); if (n) n.innerHTML = dong(n.dataset.k); veCong(); };
+  if (khoa) setTimeout(() => { if (!TK.xong) veCong(); }, TREO + 500);
+
+  // ---- Trang giới thiệu gói
+  const trang = () => {
+    document.title = 'VIP và học thêm'; const U = TK.U, v = TK.vip, ten = TK.ho?.ten || U?.ten || '', O = [['toan', 'VIP Toán'], ['van', 'VIP Văn'], ['hai', 'VIP Toán và VIP Văn']];
+    if (!co) return khung('<h1>VIP và học thêm</h1><p class="trong">Phần này đang được chuẩn bị.</p>');
+    const tin = g => `Chào thầy cô, em muốn mua gói ${O.find(x => x[0] === g)[1]} trên web toanvan27.\nTên: ${ten}\nMã tài khoản: ${ma(U.uid)}`, ds = L => `<ul>${L.map(x => `<li>${x}</li>`).join('')}</ul>`, gia = n => `<p class="goi-gia"><b>${tien(n)}</b>/tháng</p>`;
+    khung(`<h1>VIP và học thêm</h1>${con(v) ? `<p class="trong"><b>Tài khoản của em đang có VIP Toán</b>, ${han(v)}.</p>` : v ? `<p class="trong">VIP Toán của em ${han(v)}. Nhắn Zalo để gia hạn.</p>` : ''}
+    <div class="goi-ds"><section class="goi"><h2>Miễn phí</h2><p class="goi-gia"><b>0đ</b></p>${ds(['Bài giảng, ví dụ, công thức và video', 'Bài tập từng bài, có lời giải', `${GOI.de} đề thi thử mỗi tuần, có lời giải`, 'Phòng thi đấu và bài thầy cô giao', 'Kiến thức, dàn ý, bài mẫu và video Văn'])}</section>
+    <section class="goi toan"><h2>VIP Toán</h2>${gia(GOI.toan)}${ds(['Mọi phần miễn phí', 'Thi thử không giới hạn số đề', 'Luyện đề theo mức điểm, từ lấy lại gốc đến giữ chắc 8, 9', 'Dùng được cho Toán 9, 10, 11 và 12'])}</section>
+    <section class="goi van"><h2>VIP Văn</h2>${gia(GOI.van)}${ds(['Mọi phần miễn phí', `Thầy cô đọc, chấm và sửa ${GOI.baiVan} bài viết mỗi tháng`, 'Chỉ rõ lỗi và cách viết lại cho hay hơn', 'Chụp bài gửi qua Zalo, không cần gõ lại'])}</section></div>
+    <section class="phan hopt"><h2>Mua gói thế nào?</h2>${U ? `<ol><li>Chọn gói rồi chép tin nhắn mẫu.</li><li>Gửi qua Zalo, thầy cô sẽ báo cách chuyển khoản.</li><li>Khi được báo đã mở, tải lại trang web là dùng được.</li></ol><p><label for="vip-goi">Gói em muốn mua</label><br><select id="vip-goi">${O.map(([g, t]) => `<option value="${g}">${t}</option>`).join('')}</select></p><pre class="vip-tin" id="vip-tin"></pre><p class="hang"><button class="nut" id="vip-chep">Chép tin nhắn</button><a class="nut chinh" href="${link}" target="_blank" rel="noopener">Nhắn Zalo ${soDep}</a></p><p id="vip-bao" role="status"></p>` : TK.xong || !TK.co || TK.loi ? `<p>VIP Toán gắn với tài khoản, nên em đăng nhập trước đã.</p><p class="hang">${VAO}</p>` : '<p>Đang xem tài khoản…</p>'}</section>
+    <section class="phan hopt"><h2>Muốn học thêm?</h2><p>Có lớp online và offline. Em nhắn Zalo để hỏi lịch và học phí.</p><a class="nut" href="${link}" target="_blank" rel="noopener">Nhắn Zalo ${soDep}</a></section>`);
+    const g = $('#vip-goi'), veTin = () => { $('#vip-tin').textContent = tin(g.value); $('#vip-bao').textContent = ''; }; if (!g) return; g.onchange = veTin; veTin();
+    $('#vip-chep').onclick = async () => { try { await navigator.clipboard.writeText(tin(g.value)); $('#vip-bao').textContent = 'Đã chép. Mở Zalo rồi dán vào.'; } catch { getSelection().selectAllChildren($('#vip-tin')); $('#vip-bao').textContent = 'Chưa chép được, em giữ vào ô tin nhắn để chép.'; } };
+  };
+  const the = () => co ? `<a class="vip-the" href="#/vip"><b>Gói VIP và học thêm</b><span>Thi thử Toán không giới hạn, được chấm bài Văn. Học online hay offline đều được.</span></a>` : '';
   // Khung mở VIP trong trang một tài khoản (chỉ quản trị thấy)
-  const oQT = x => `<section class="phan hopt"><h2>VIP</h2><p>${x.vip ? (con(x.vip) ? 'Đang là VIP, ' : 'VIP ') + han(x.vip) + '.' : 'Chưa có VIP.'} Mã tài khoản: <b>${ma(x.uid)}</b></p><div class="hang"><select id="qt-vh" aria-label="Thời hạn VIP">${HAN.map(([v, t]) => `<option value="${v}">${t}</option>`).join('')}</select><button class="nut chinh" id="qt-vm">${con(x.vip) ? 'Gia hạn' : 'Mở VIP'}</button>${x.vip ? '<button class="nut" id="qt-vb">Bỏ VIP</button>' : ''}</div><p class="ghi" id="qt-vbao" role="status">${con(x.vip) && x.vip.den ? 'Gia hạn thì cộng tiếp vào hạn đang có.' : ''}</p></section>`;
+  const oQT = x => `<section class="phan hopt"><h2>VIP Toán</h2><p>${x.vip ? (con(x.vip) ? 'Đang có VIP Toán, ' : 'VIP Toán ') + han(x.vip) + '.' : 'Chưa có VIP.'} Mã tài khoản: <b>${ma(x.uid)}</b></p><div class="hang"><select id="qt-vh" aria-label="Thời hạn VIP">${HAN.map(([v, t]) => `<option value="${v}">${t}</option>`).join('')}</select><button class="nut chinh" id="qt-vm">${con(x.vip) ? 'Gia hạn' : 'Mở VIP Toán'}</button>${x.vip ? '<button class="nut" id="qt-vb">Bỏ VIP</button>' : ''}</div><p class="ghi" id="qt-vbao" role="status">${con(x.vip) && x.vip.den ? 'Gia hạn thì cộng tiếp vào hạn đang có.' : ''}</p><p class="ghi">Gói VIP Văn (chấm bài) làm qua Zalo, không cần mở ở đây.</p></section>`;
   const ganQT = (x, ve) => {
     const lam = (n, f) => async () => { n.disabled = true; try { await f(); await ve(); $('#qt-vbao').textContent = 'Đã lưu.'; } catch (e) { console.warn(e); n.disabled = false; $('#qt-vbao').textContent = 'Chưa lưu được, thử lại nhé.'; } }, m = $('#qt-vm'), b = $('#qt-vb');
     if (m) m.onclick = lam(m, async () => { const o = { ten: String(x.ten || '').slice(0, 40), den: tinhHan(x.vip, $('#qt-vh').value), t: Date.now() }; await TK.may.datVip(x.uid, o); x.vip = o; });
     if (b) b.onclick = () => { if (!b.dataset.ok) { b.dataset.ok = 1; return b.textContent = 'Bỏ VIP: bấm lần nữa'; } lam(b, async () => { await TK.may.datVip(x.uid, null); x.vip = null; })(); };
   };
   if (co) $('.chan')?.insertAdjacentHTML('afterbegin', '<a class="nut gy-chan vip-chan" href="#/vip">VIP và học thêm</a> ');
-  return { trang, the, link, oQT, ganQT, con, han, ma, co, tinhHan };
+  return { trang, the, khoa, quyenThi, ghiDe, cong, ve, dauTuan, daLam, link, oQT, ganQT, con, han, ma, co, tinhHan };
 })();

@@ -32,7 +32,9 @@ const GIAO = (() => {
   };
   // ---- Học sinh
   const the = () => { if (TK.quyen) return `<a class="on-the giao-the ql-the" href="#/lop-hoc">${IC('but')}<span><b>${TK.admin ? 'Trang quản trị' : 'Lớp học của tôi'}</b>Xem học sinh, giao bài, theo dõi kết quả.</span><i>Mở</i></a>`; const c = chua(); if (!c.length) return khac.length ? `<a class="on-the giao-the" href="${urlLop(khac[0], '#/bai-giao')}">${IC('but')}<span><b>Có bài Toán ${khac[0]} được giao</b>Bài này nằm ở phần Toán ${khac[0]}.</span><i>Mở</i></a>` : ''; const g = c[0]; return `<a class="on-the giao-the" href="#/bai-giao">${IC('but')}<span><b>Bài được giao: ${c.length} bài chưa làm</b>${esc(g.ten)}, hạn ${luc(g.han)} (${con(g.han)}).</span><i>Xem bài</i></a>`; };
-  const ve = () => { const n = $('#giao-the'); if (n) n.innerHTML = the(); if (location.hash.startsWith('#/bai-giao') && $('#bg-ds')) veHS(); };
+  const ve = () => { const n = $('#giao-the'); if (n) n.innerHTML = the(); if (location.hash.startsWith('#/bai-giao') && $('#bg-ds')) veHS(); VIP.ve(); };
+  // Đề này có phải bài được giao không (bài giao không tính vào số đề miễn phí)
+  const laGiao = (k, s) => bai().some(g => g.k === k && deCua(g, TK.U.uid) === +s);
   const veHS = () => {
     const B = bai(), u = TK.U.uid, C = chua(), X = B.filter(daNop), o = g => { const x = daNop(g), qua = Date.now() > g.han; return `<article class="bg ${x ? 'xong' : qua ? 'qua' : ''}"><div><h3>${esc(g.ten)}</h3><p>${g.ten === H().tenDe(g.k) ? '' : esc(H().tenDe(g.k)) + ', '}${H().moTa(g.k)}</p>${g.dan ? `<p class="dan">Dặn: ${esc(g.dan)}</p>` : ''}<p class="han">Hạn ${luc(g.han)}${x ? '' : ` · <b>${con(g.han)}</b>`}</p></div>${x ? `<div class="bg-d"><b>${vn(x.d)}</b><small>${x.tre ? 'nộp trễ' : 'đã nộp'}</small></div><a class="nut" href="#/xem/${x.t}">Xem lại</a>` : `<a class="nut chinh" href="#/thi/${g.k}/${deCua(g, u)}">${qua ? 'Làm bù' : 'Làm bài'}</a>`}</article>`; };
     $('#bg-ds').innerHTML = `${loi ? '<p class="kq s">Chưa tải được bài giao. Kiểm tra mạng rồi mở lại trang.</p>' : ''}${TK.ho?.lop ? '' : '<p class="trong">Em chưa vào lớp nào. <a href="#/tai-khoan">Nhập mã lớp</a> để nhận bài thầy cô giao.</p>'}${khac.map(n => `<p class="trong">Em còn bài được giao ở phần Toán ${n}. <a href="${urlLop(n, '#/bai-giao')}">Mở Toán ${n}</a></p>`).join('')}<h2>Chưa làm (${C.length})</h2>${C.map(o).join('') || '<p>Không còn bài nào phải làm.</p>'}${X.length ? `<h2>Đã làm (${X.length})</h2>${X.map(o).join('')}` : ''}`;
@@ -70,5 +72,5 @@ const GIAO = (() => {
     $('#gb-chep').onclick = async e => { const t = `${g.lop ? `Lớp ${g.lop}` : 'Các em'} làm bài: ${g.ten}\nHạn nộp: ${luc(g.han)}${g.dan ? `\nLưu ý: ${g.dan}` : ''}\nVào đây, đăng nhập rồi bấm Làm bài: ${location.href.split('#')[0].split('?')[0]}${LOPT === 12 ? '' : '?lop=' + LOPT}#/bai-giao`; try { await navigator.clipboard.writeText(t); e.target.textContent = 'Đã chép, dán vào nhóm lớp'; } catch { prompt('Chép lời nhắn này', t); } };
     $('#gb-csv').onclick = () => TK.csv([['Tên', 'Lớp', 'Điểm', 'Số câu đúng', 'Số câu', 'Thời gian (giây)', 'Nộp lúc', 'Tình trạng'], ...N.map(x => [x.ten, x.lop, vn(so(x.d)), so(x.dg), so(x.n), so(x.tg), luc(x.luc), x.luc > g.han ? 'Nộp trễ' : 'Đúng hạn']), ...T.map(x => [x.ten, x.lop, '', '', '', '', '', 'Chưa làm'])], 'bai-giao.csv');
   };
-  return { tai, nop, the, trangHS, trangGV, chonLop: m => { chonSan = m; } };
+  return { tai, nop, laGiao, the, trangHS, trangGV, chonLop: m => { chonSan = m; } };
 })();

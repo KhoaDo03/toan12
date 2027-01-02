@@ -19,3 +19,9 @@ TRANG RIÊNG TỪNG BÀI CHO GOOGLE
 - Sửa bài giảng, công thức hay bài mẫu xong thì chạy: node cong-cu/tao-trang.js
 - Kiểm lại: node kiem-tra/trang.js
 - Đếm lượt xem: dán mã GoatCounter vào MA_DEM ở đầu js/dem.js, tăng PB trong cong-cu/tao-trang.js và số ?v= của dem.js trong index.html, rồi chạy lại tao-trang.js.
+
+GÓI VIP
+- Giá, số đề miễn phí mỗi tuần và số bài Văn được chấm nằm ở dòng GOI trong js/cau-hinh.js. Sửa xong thì tăng số ?v= của cau-hinh.js trong index.html (có 4 chỗ). Đặt de: 0 là bỏ giới hạn đề.
+- Mở VIP Toán: đăng nhập tài khoản quản trị, vào Trang quản trị, mục Tài khoản, tìm theo mã 6 ký tự học sinh gửi qua Zalo, chọn thời hạn rồi bấm Mở VIP Toán. Hết hạn thì tự khóa lại.
+- VIP Văn là chấm bài qua Zalo, không cần mở gì trên web. Tự ghi lại mỗi em đã gửi mấy bài trong tháng.
+- Không tính vào số đề miễn phí: làm lại đề cũ, bài thầy cô giao, phòng thi đấu. Thầy cô và quản trị không bị giới hạn.

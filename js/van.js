@@ -6,7 +6,7 @@ const VAN = (() => {
   const bia = (nho, to, tren) => `<div class="bia k6"><p class="duong-dan">${tren || ''}</p><h1><span>${nho}</span>${to}</h1></div>`;
   // Xáo đáp án theo câu, mở lại vẫn cùng thứ tự
   const xao = q => { const r = RNG([...q.q].reduce((s, c) => (s * 31 + c.charCodeAt(0)) >>> 0, 7)); return r.tron([0, 1, 2, 3]); };
-  const hoc = (vip = 'Muốn học kĩ hơn hoặc cần người chỉ bài viết?') => VIP.co ? `<a class="vip-the" href="#/vip"><b>${vip}</b><span>Nhắn Zalo để hỏi, học online hay offline đều được</span></a>` : '';
+  const hoc = (vip = 'Muốn học kĩ hơn hoặc cần người chỉ bài viết?') => VIP.co ? `<a class="vip-the" href="#/vip"><b>${vip}</b><span>Gói VIP Văn: thầy cô chấm và sửa ${GOI.baiVan} bài viết mỗi tháng. Học online hay offline cũng được.</span></a>` : '';
 
   const mmss = t => `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`, TIM = new Map(VAN_VIDEO.map(x => [x[0], x])), chuDe = k => VAN_CHUDE.find(x => x[0] === k)[1];
   const khong = t => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd');
